@@ -4,12 +4,30 @@
 <head>
   <title>LENNI</title>
   <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link rel="stylesheet" href="styles/style.css" />
 </head>
 
 <body>
   <header class="header">
-    <img class="header__logo" src="images/logo.png" alt="Logo" />
+    <a href="index.html" aria-label="LENNI — главная">
+      <img class="header__logo" src="assets/images/logo.png" alt="LENNI" />
+    </a>
+
+    <button class="header__btn btn btn--outline" type="button" aria-label="Войти">
+      <svg class="header__account-icon" viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="8" r="3.5" />
+        <path d="M4.5 21c.7-4.1 3.5-6.2 7.5-6.2s6.8 2.1 7.5 6.2" />
+      </svg>
+      <span>Войти</span>
+    </button>
+
+    <input class="header__menu-toggle" id="header-menu-toggle" type="checkbox" aria-label="Открыть меню" />
+    <label class="header__burger" for="header-menu-toggle" aria-label="Открыть или закрыть меню">
+      <span></span>
+      <span></span>
+      <span></span>
+    </label>
 
     <nav class="header__nav">
       <a class="header__link" href="events.html#events">Мероприятия</a>
@@ -17,14 +35,34 @@
       <a class="header__link" href="#about">О нас</a>
       <a class="header__link" href="#contacts">Контакты</a>
     </nav>
-    <button class="header__btn btn btn--outline">Войти</button>
   </header>
+  <script>
+  (() => {
+    const header = document.currentScript.previousElementSibling;
+    const toggle = header.querySelector('.header__menu-toggle');
+    const nav = header.querySelector('.header__nav');
+    toggle.addEventListener('change', () => {
+      document.body.classList.toggle('menu-open', toggle.checked);
+      toggle.setAttribute('aria-label', toggle.checked ? 'Закрыть меню' : 'Открыть меню');
+    });
+    nav.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => {
+      toggle.checked = false;
+      toggle.dispatchEvent(new Event('change'));
+    }));
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && toggle.checked) {
+        toggle.checked = false;
+        toggle.dispatchEvent(new Event('change'));
+      }
+    });
+  })();
+</script>
 
 
   <main>
-    <div class="hero">
+    <div class="hero" id="home">
       <h1 class="hero__title">Арт - пространство</h1>
-      <img class="hero__image" src="images/hero.png" alt="hero image" />
+      <div class="hero__wordmark" aria-label="LENNI">LENNI</div>
       <h1 class="hero__title">
         для людей, горящих сердцем и делом место для настоящего
       </h1>
@@ -34,11 +72,11 @@
         <button class="hero__btn btn btn--primary" data-popup-open>
           Провести мероприятия
         </button>
-        <button class="hero__btn btn btn--primary">Стать арендатором</button>
+        <button class="hero__btn btn btn--outline">Стать арендатором</button>
       </span>
     </div>
 
-    <div class="about">
+    <div class="about" id="about">
       <span class="about__title">О нас</span>
 
       <div class="about__project">
@@ -49,8 +87,8 @@
           талант и стремление, у нас возможность помочь им воплотить их мечту
           в реальность.
         </p>
-        <img class="about__project-image about__project-image--first" src="images/project1.png" alt="Project image 1" />
-        <img class="about__project-image about__project-image--second" src="images/project2.png" alt="Project image 2" />
+        <img class="about__project-image about__project-image--first" src="assets/images/blog/drama-thather.jpg" alt="Project image 1" />
+        <img class="about__project-image about__project-image--second" src="assets/images/blog/rocking-radio.png" alt="Project image 2" />
       </div>
 
       <div class="about__places">
@@ -65,24 +103,24 @@
         </p>
 
         <div class="about__example">
-          <img class="about__example-image" src="images/place1.png" alt="Place image 1" />
+          <img class="about__example-image" src="assets/images/blog/vr.png" alt="Place image 1" />
           <p class="about__example-text">
             Мы уже успешно организовали и провели более 100 проектов.
             Посмотрите, как это было классно.
           </p>
           <a class="about__example-link" href="#">
             Смотреть
-            <img class="about__example-link-icon" src="images/arrow.png" alt="Arrow image" />
+            <img class="about__example-link-icon" src="assets/images/ui/arrow.svg" alt="" />
           </a>
         </div>
       </div>
     </div>
 
-    <div class="events">
+    <div class="events" id="events">
       <span class="events__title">Мероприятия</span>
 
       <div class="events__card events__card--nirvana">
-        <img class="events__card-image" src="src/assets/images/listing/Nirvana.png" alt="Nirvana" />
+        <img class="events__card-image" src="assets/images/listing/Nirvana.png" alt="Nirvana" />
         <a class="events__card-title" href="#">
           <h3 class="events__card-title-text">
             Собираемся и слушаем альбом Nirvana. Nirvana
@@ -96,7 +134,7 @@
       </div>
 
       <div class="events__card events__card--howstuffworks">
-        <img class="events__card-image" src="src/assets/images/listing/HowStuffWorks.png" alt="HowStuffWorks" />
+        <img class="events__card-image" src="assets/images/listing/HowStuffWorks.png" alt="HowStuffWorks" />
         <a class="events__card-title" href="#">
           <h3 class="events__card-title-text">
             Есть тема, нужно обсудить с HowStuffWorks
@@ -110,7 +148,7 @@
       </div>
 
       <div class="events__card events__card--sade">
-        <img class="events__card-image" src="src/assets/images/listing/Sade.png" alt="The Best of Sade" />
+        <img class="events__card-image" src="assets/images/listing/Sade.png" alt="The Best of Sade" />
         <a class="events__card-title" href="#">
           <h3 class="events__card-title-text">Вечер | The Best of Sade</h3>
         </a>
@@ -123,11 +161,11 @@
 
       <div class="events__pagination">
         <button class="events__pagination-btn events__pagination-btn--previous">
-          <img class="events__pagination-btn-icon" src="images/left-arrow.png" alt="Left Arrow" />
+          <img class="events__pagination-btn-icon events__pagination-btn-icon--previous" src="assets/images/ui/arrow.svg" alt="" />
         </button>
-        <img class="events__pagination-pages" src="images/pagination-pages.png" alt="Pagination Pages" />
+        <span class="events__pagination-pages" aria-label="Страница 1 из 3">1　2　3</span>
         <button class="events__pagination-btn events__pagination-btn--next">
-          <img class="events__pagination-btn-icon" src="images/right-arrow.png" alt="Right Arrow" />
+          <img class="events__pagination-btn-icon" src="assets/images/ui/arrow.svg" alt="" />
         </button>
       </div>
     </div>
@@ -146,7 +184,7 @@
           <div class="blog__card-body">
             <p class="blog__card-description">Организовывая фотосессию для локального бренда одежды мы смогли воплотить все пожелания заказчика и у нас получилась отличная работа. Смотрите как это было</p>
             <a class="blog__card-btn" href="#" aria-label="Читать статью">
-              <img class="blog__card-btn-icon" src="images/right-arrow.png" alt="" />
+              <img class="blog__card-btn-icon" src="assets/images/ui/arrow.svg" alt="" />
             </a>
           </div>
         </div>
@@ -165,7 +203,7 @@
           <div class="blog__card-body">
             <p class="blog__card-description">Клуб виртуальной реальности - это другие миры. яркие эмоции. новый опыт. ... Мы предоставляем нашим клиентам лучший игровой VR-опыт в Томске.</p>
             <a class="blog__card-btn" href="#" aria-label="Читать статью">
-              <img class="blog__card-btn-icon" src="images/right-arrow.png" alt="" />
+              <img class="blog__card-btn-icon" src="assets/images/ui/arrow.svg" alt="" />
             </a>
           </div>
         </div>
@@ -184,7 +222,7 @@
           <div class="blog__card-body">
             <p class="blog__card-description">15 электрогенераторов, километры проводов и пару тонн света. Все это для того, чтобы организовать лучшую вечеринку года для ребят из Новосибирска.</p>
             <a class="blog__card-btn" href="#" aria-label="Читать статью">
-              <img class="blog__card-btn-icon" src="images/right-arrow.png" alt="" />
+              <img class="blog__card-btn-icon" src="assets/images/ui/arrow.svg" alt="" />
             </a>
           </div>
         </div>
@@ -195,13 +233,13 @@
     </section>
 
 
-    <div class="contacts">
+    <div class="contacts" id="contacts">
       <span class="contacts__title">Контакты</span>
 
       <div class="contacts__wrapper">
         <div class="contacts__cards">
           <div class="contacts__card">
-            <img class="contacts__card-icon" src="images/circle.png" alt="Circle in black square" />
+            <span class="contacts__card-icon" aria-hidden="true">⌖</span>
             <div class="contacts__card-info">
               <h5 class="contacts__card-title">Томск, Красноармейская 146</h5>
               <p class="contacts__card-text">2 этаж</p>
@@ -210,7 +248,7 @@
           </div>
 
           <div class="contacts__card">
-            <img class="contacts__card-icon" src="images/house.png" alt="House in black square" />
+            <span class="contacts__card-icon" aria-hidden="true">⌂</span>
             <div class="contacts__card-info">
               <h5 class="contacts__card-title">Отдел аренды</h5>
               <p class="contacts__card-text">8 (3822) 90-72-56</p>
@@ -219,7 +257,7 @@
           </div>
 
           <div class="contacts__card">
-            <img class="contacts__card-icon" src="images/star.png" alt="Star in black square" />
+            <span class="contacts__card-icon" aria-hidden="true">✦</span>
             <div class="contacts__card-info">
               <h5 class="contacts__card-title">Отдел мероприятий</h5>
               <p class="contacts__card-text">8 (3822) 90-72-56</p>
@@ -227,6 +265,7 @@
             </div>
           </div>
         </div>
+        <img class="contacts__map" src="assets/images/contacts/Map.png" alt="Карта проезда к арт-пространству LENNI в Томске" />
       </div>
     </div>
   </main>
@@ -236,7 +275,7 @@
     <span class="slogan__line">а мы вам поможем</span>
   </section>
 
-  <div class="double-separator"></div>
+  <div class="double-separator" aria-hidden="true"></div>
 
   <footer class="footer">
     <div class="footer__more">
@@ -257,8 +296,12 @@
     </div>
 
     <div class="footer__socials">
-      <img class="footer__social-icon" src="images/vk.png" alt="VK" />
-      <img class="footer__social-icon" src="images/max.png" alt="Max" />
+      <a class="footer__social-icon" href="#" aria-label="ВКонтакте">
+        <img src="assets/images/logos/vk.png" alt="" />
+      </a>
+      <a class="footer__social-icon" href="#" aria-label="Max">
+        <img src="assets/images/logos/max.png" alt="" />
+      </a>
     </div>
     <div class="footer__feedback">
       <form class="footer__feedback-form">
@@ -267,8 +310,8 @@
         </label>
 
         <span class="footer__feedback-field">
-          <input class="footer__feedback-input" type="email" placeholder="Email" />
-          <button class="footer__feedback-btn">Подписаться</button>
+          <input class="footer__feedback-input" type="email" name="email" aria-label="Электронная почта" placeholder="Email" required />
+          <button class="footer__feedback-btn" type="submit">Подписаться</button>
         </span>
 
         <span class="footer__feedback-agreement">
@@ -281,7 +324,7 @@
 
       <div class="footer__brand">
         <span class="footer__brand-title">Создание и продвижение</span>
-        <img class="footer__brand-image" src="images/dignity-codes.png" alt="Dignity Codes" />
+        <span class="footer__brand-image">Dignity</span>
       </div>
     </div>
 

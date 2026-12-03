@@ -1,0 +1,16 @@
+<svg viewBox="0 0 1334 2" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1334.000000" height="2.000000" fill="none" customFrame="#000000">
+	<defs>
+		<linearGradient id="paint_linear_0" x1="618" x2="105.942871" y1="0" y2="0" gradientUnits="userSpaceOnUse">
+			<stop stop-color="rgb(28,27,27)" offset="0" stop-opacity="1" />
+			<stop stop-color="rgb(255,255,255)" offset="1" stop-opacity="0" />
+		</linearGradient>
+		<linearGradient id="paint_linear_1" x1="716" x2="1334" y1="0" y2="2.00000978" gradientUnits="userSpaceOnUse">
+			<stop stop-color="rgb(28,27,27)" offset="0" stop-opacity="1" />
+			<stop stop-color="rgb(255,255,255)" offset="1" stop-opacity="0" />
+		</linearGradient>
+	</defs>
+	<g id="Group 1045903">
+		<rect id="Rectangle 138" width="618.000000" height="2.000000" x="0.000000" y="0.000000" fill="url(#paint_linear_0)" />
+		<rect id="Rectangle 252" width="618.000000" height="2.000000" x="716.000000" y="0.000000" fill="url(#paint_linear_1)" />
+	</g>
+</svg>

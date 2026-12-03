@@ -10,16 +10,54 @@
 
 <body>
   <header class="header">
-    <img class="header__logo" src="images/logo.png" alt="Logo" />
+    <a href="index.html" aria-label="LENNI — главная">
+      <img class="header__logo" src="assets/images/logo.png" alt="LENNI" />
+    </a>
+
+    <button class="header__btn btn btn--outline" type="button" aria-label="Войти">
+      <svg class="header__account-icon" viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="8" r="3.5" />
+        <path d="M4.5 21c.7-4.1 3.5-6.2 7.5-6.2s6.8 2.1 7.5 6.2" />
+      </svg>
+      <span>Войти</span>
+    </button>
+
+    <input class="header__menu-toggle" id="header-menu-toggle" type="checkbox" aria-label="Открыть меню" />
+    <label class="header__burger" for="header-menu-toggle" aria-label="Открыть или закрыть меню">
+      <span></span>
+      <span></span>
+      <span></span>
+    </label>
 
     <nav class="header__nav">
-      <a class="header__link" href="events.html">Мероприятия</a>
+      <a class="header__link" href="events.html#events">Мероприятия</a>
       <a class="header__link" href="index.html#blog">Блог</a>
       <a class="header__link" href="index.html#about">О нас</a>
       <a class="header__link" href="index.html#contacts">Контакты</a>
     </nav>
-    <button class="header__btn btn btn--outline">Войти</button>
   </header>
+  <script>
+  (() => {
+    const header = document.currentScript.previousElementSibling;
+    const toggle = header.querySelector('.header__menu-toggle');
+    const nav = header.querySelector('.header__nav');
+    toggle.addEventListener('change', () => {
+      document.body.classList.toggle('menu-open', toggle.checked);
+      toggle.setAttribute('aria-label', toggle.checked ? 'Закрыть меню' : 'Открыть меню');
+    });
+    nav.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => {
+      toggle.checked = false;
+      toggle.dispatchEvent(new Event('change'));
+    }));
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && toggle.checked) {
+        toggle.checked = false;
+        toggle.dispatchEvent(new Event('change'));
+      }
+    });
+  })();
+</script>
+
 
   <div class="breadcrumbs">
     <p class="breadcrumbs__text">
@@ -33,19 +71,15 @@
 
       <section class="event__info">
         <div class="event__info-item">
-          <img src="src/assets/images/separator.png" alt="separator" />
           <h3>16/12/2026</h3>
-          <h4>Кафе "Птичка"</h4>
-          <img src="src/assets/images/separator.png" alt="separator" />
+          <h4>Кафе «Птичка»</h4>
         </div>
 
-        <img class="event__image" src="images/events/event3.jpg" alt="Мероприятие 1" />
+        <img class="event__image" src="assets/images/listing/Sade.png" alt="Портрет Sade" />
 
         <div class="event__info-item">
-          <img src="src/assets/images/separator.png" alt="separator" />
           <h3>20:00 начало</h3>
           <h4>Ленина 10 | 2 этаж</h4>
-          <img src="src/assets/images/separator.png" alt="separator" />
         </div>
       </section>
 
@@ -93,7 +127,7 @@
       <div class="event__booking">
         <div class="event__booking-table">
           <div class="event__booking-selection">
-            <h5 class="event_booking-title">Забронировать столик</h5>
+            <h2 class="event__section-title event__booking-title">Забронировать столик</h2>
 
             <form class="event__booking-form">
               <label class="event__booking-form-item premium-table">
@@ -159,23 +193,23 @@
               Ваши пригласительные билеты
             </h5>
             <div class="event__booking-tickets">
-              <span class="event__booking-premium-tickets">
+              <div class="event__booking-premium-tickets">
                 <p>9 шт. | 1400 ₽</p>
                 <p>
                   <b>12 600 ₽</b>
                 </p>
-              </span>
-              <span class="event__booking-basic-tickets">
+              </div>
+              <div class="event__booking-basic-tickets">
                 <p>4 шт. | 1250 ₽</p>
                 <p>
                   <b>5000 ₽</b>
                 </p>
-              </span>
+              </div>
             </div>
-            <span class="event__booking-total">
+            <div class="event__booking-total">
               <span class="left">Сумма</span>
               <span class="right">17 600 ₽</span>
-            </span>
+            </div>
 
             <button class="event__booking-btn btn btn--primary">
               Купить билеты
@@ -212,7 +246,7 @@
             </div>
           </div>
 
-          <div class="event__booking˝-info-note">
+          <div class="event__booking-info-note">
             <h5>Примечание</h5>
             <div class="event__booking-info-note-item">
               <span class="two-circles" aria-hidden="true"></span>
@@ -249,10 +283,40 @@
     </div>
 
     <div class="footer__socials">
-      <img class="footer__social-icon" src="images/vk.png" alt="VK" />
-      <img class="footer__social-icon" src="images/max.png" alt="Max" />
+      <a class="footer__social-icon" href="#" aria-label="ВКонтакте">
+        <img src="assets/images/logos/vk.png" alt="" />
+      </a>
+      <a class="footer__social-icon" href="#" aria-label="Max">
+        <img src="assets/images/logos/max.png" alt="" />
+      </a>
     </div>
+    <div class="footer__feedback">
+      <form class="footer__feedback-form">
+        <label class="footer__feedback-label">
+          Подпишись и будь в курсе происходящего
+        </label>
+
+        <span class="footer__feedback-field">
+          <input class="footer__feedback-input" type="email" name="email" aria-label="Электронная почта" placeholder="Email" required />
+          <button class="footer__feedback-btn" type="submit">Подписаться</button>
+        </span>
+
+        <span class="footer__feedback-agreement">
+          <input class="footer__feedback-checkbox" type="checkbox" />
+          <p class="footer__feedback-text">
+            Согласен на обработку персональных данных
+          </p>
+        </span>
+      </form>
+
+      <div class="footer__brand">
+        <span class="footer__brand-title">Создание и продвижение</span>
+        <span class="footer__brand-image">Dignity</span>
+      </div>
+    </div>
+
   </footer>
+
 </body>
 
 </html>

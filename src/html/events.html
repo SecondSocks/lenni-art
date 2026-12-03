@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="ru">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -19,12 +19,12 @@
     </div>
 
     <main>
-      <div class="events">
+      <div class="events events--listing" id="events">
         <h1 class="events__title">Мероприятия</h1>
 
         <div class="events__cards">
           @@include('blocks/event-card.html', {
-            "image": "images/events/event1.jpg",
+            "image": "assets/images/listing/Nirvana.png",
             "alt": "Мероприятие 1",
             "title": "Собираемся и слушаем альбом Nirvana. Nirvana",
             "description": "Это третий альбом группы, выпущенный после смерти Курта Кобейна и первый, содержащий студийный материал.",
@@ -32,7 +32,7 @@
             "link": "#"
           })
           @@include('blocks/event-card.html', {
-            "image": "images/events/event2.jpg",
+            "image": "assets/images/listing/HowStuffWorks.png",
             "alt": "Мероприятие 2",
             "title": "Есть тема, нужно обсудить с HowStuffWorks",
             "description": "Один из самых популярных подкастов в мире. В нём авторы объясняют, как устроены разные вещи.",
@@ -40,7 +40,7 @@
             "link": "#"
           })
           @@include('blocks/event-card.html', {
-            "image": "images/events/event3.jpg",
+            "image": "assets/images/listing/Sade.png",
             "alt": "Мероприятие 3",
             "title": "Вечер | The Best of Sade",
             "description": "Музыка группы имеет эклектичный характер, сочетая в себе элементы музыки соул, джаза, ритм-блюза и фанка.",
@@ -48,7 +48,7 @@
             "link": "#"
           })
           @@include('blocks/event-card.html', {
-            "image": "images/events/event4.jpg",
+            "image": "assets/images/listing/Malevich.png",
             "alt": "Мероприятие 4",
             "title": "Выставка Малевича в Томске",
             "description": "Это будет самая полная выставка с 1988 года, того времени, когда впервые заговорили о Малевиче. Экспозиция займёт два этажа павильона.",
@@ -56,7 +56,7 @@
             "link": "#"
           })
           @@include('blocks/event-card.html', {
-            "image": "images/events/event5.jpg",
+            "image": "assets/images/listing/Tatler.png",
             "alt": "Мероприятие 5",
             "title": "Мастер — класс по студийной съемке от Tatler",
             "description": "Фотографы издания расскажут, как им удается создавать потрясающие кадры и что может испортить весь процесс.",
@@ -64,7 +64,7 @@
             "link": "#"
           })
           @@include('blocks/event-card.html', {
-            "image": "images/events/event6.jpg",
+            "image": "assets/images/listing/TheHatters.png",
             "alt": "Мероприятие 6",
             "title": "Повесилимся на славу на концерте The Hatters",
             "description": "Российская джипси-фолк-рок группа, основанная в 2016 году в Санкт-Петербурге. В основной состав группы входят Юрий Музыченко",
@@ -75,11 +75,7 @@
 
         <div class="events__show-more">
           <p class="events__show-more-text">Показать еще</p>
-          <img
-            class="arrow events__show-more-img"
-            src="images/arrow-down.png"
-            alt="Arrow down"
-          />
+          <span class="arrow events__show-more-img" aria-hidden="true">↓</span>
         </div>
       </div>
 
@@ -94,7 +90,7 @@
             мероприятия на высшем уровне.
           </p>
 
-					<table class="additional__table">
+            <table class="additional__table">
 						<caption class="visually-hidden">Сравнение тарифов дополнительных услуг</caption>
 						<thead>
 							<tr class="additional__table-row additional__table-row--head">
@@ -106,14 +102,14 @@
 						</thead>
 						<tbody>
 							<tr><th scope="row">Стоимость за час</th><td>1 000 ₽</td><td>3 000 ₽</td><td>от 6 000 ₽</td></tr>
-							<tr><th scope="row">Ведущий мероприятия</th><td>—</td><td><img src="images/check-in.png" alt="Включено" /></td><td><img src="images/check-in.png" alt="Включено" /></td></tr>
-							<tr><th scope="row">Фотосъемка</th><td><img src="images/check-in.png" alt="Включено" /></td><td><img src="images/check-in.png" alt="Включено" /></td><td><img src="images/check-in.png" alt="Включено" /></td></tr>
-							<tr><th scope="row">Видеосъемка</th><td>—</td><td>—</td><td><img src="images/check-in.png" alt="Включено" /></td></tr>
-							<tr><th scope="row">Организация питания</th><td>—</td><td><img src="images/check-in.png" alt="Включено" /></td><td><img src="images/check-in.png" alt="Включено" /></td></tr>
-							<tr><th scope="row">Декор</th><td>—</td><td>—</td><td><img src="images/check-in.png" alt="Включено" /></td></tr>
-							<tr><th scope="row">Звуковое сопровождение</th><td>—</td><td><img src="images/check-in.png" alt="Включено" /></td><td><img src="images/check-in.png" alt="Включено" /></td></tr>
-							<tr><th scope="row">Дополнительное освещение</th><td>—</td><td>—</td><td><img src="images/check-in.png" alt="Включено" /></td></tr>
-							<tr><th scope="row">Клининг</th><td>—</td><td>—</td><td><img src="images/check-in.png" alt="Включено" /></td></tr>
+							<tr><th scope="row">Ведущий мероприятия</th><td>—</td><td><span class="additional__check" role="img" aria-label="Включено">✓</span></td><td><span class="additional__check" role="img" aria-label="Включено">✓</span></td></tr>
+							<tr><th scope="row">Фотосъемка</th><td><span class="additional__check" role="img" aria-label="Включено">✓</span></td><td><span class="additional__check" role="img" aria-label="Включено">✓</span></td><td><span class="additional__check" role="img" aria-label="Включено">✓</span></td></tr>
+							<tr><th scope="row">Видеосъемка</th><td>—</td><td>—</td><td><span class="additional__check" role="img" aria-label="Включено">✓</span></td></tr>
+							<tr><th scope="row">Организация питания</th><td>—</td><td><span class="additional__check" role="img" aria-label="Включено">✓</span></td><td><span class="additional__check" role="img" aria-label="Включено">✓</span></td></tr>
+							<tr><th scope="row">Декор</th><td>—</td><td>—</td><td><span class="additional__check" role="img" aria-label="Включено">✓</span></td></tr>
+							<tr><th scope="row">Звуковое сопровождение</th><td>—</td><td><span class="additional__check" role="img" aria-label="Включено">✓</span></td><td><span class="additional__check" role="img" aria-label="Включено">✓</span></td></tr>
+							<tr><th scope="row">Дополнительное освещение</th><td>—</td><td>—</td><td><span class="additional__check" role="img" aria-label="Включено">✓</span></td></tr>
+							<tr><th scope="row">Клининг</th><td>—</td><td>—</td><td><span class="additional__check" role="img" aria-label="Включено">✓</span></td></tr>
 						</tbody>
 					</table>
         </div>
@@ -130,12 +126,12 @@
 			<div class="info">
 				<div class="info__blocks">
 					<div class="info__block">
-						<img class="info__block-icon" src="images/events/warning.png" alt="Info 1">
+						<span class="info__block-icon" aria-hidden="true">₽</span>
 						<h4 class="info__block-title">Цены</h4>
 						<p class="info__block-text">Цены, указанные на сайте носят информационный характер. Мы придерживаемся индивидуального подхода в работе с клиентом.</p>
 					</div>
 					<div class="info__block">
-						<img class="info__block-icon" src="images/events/contacts.png" alt="Info 2">
+						<span class="info__block-icon" aria-hidden="true">☎</span>
 						<h4 class="info__block-title">Контакты</h4>
 						<p class="info__block-text">Отдел организации мероприятий 
 								8 (3822) 90-72-56
@@ -143,7 +139,7 @@
 						</p>
 					</div>
 					<div class="info__block">
-						<img class="info__block-icon" src="images/events/diamond.png" alt="Info 3">
+						<span class="info__block-icon" aria-hidden="true">◆</span>
 						<h4 class="info__block-title">Преимущество</h4>
 						<p class="info__block-text">Мы имеем все возможности для того, чтобы помочь как малому бизнесу и молодым талантам, так и большим корпорациям и холдингам.</p>
 					</div>

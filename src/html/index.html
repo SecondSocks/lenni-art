@@ -3,6 +3,7 @@
   <head>
     <title>LENNI</title>
     <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="stylesheet" href="styles/style.css" />
   </head>
   <body>
@@ -11,9 +12,9 @@
     })
 
     <main>
-      <div class="hero">
+      <div class="hero" id="home">
         <h1 class="hero__title">Арт - пространство</h1>
-        <img class="hero__image" src="images/hero.png" alt="hero image" />
+        <div class="hero__wordmark" aria-label="LENNI">LENNI</div>
         <h1 class="hero__title">
           для людей, горящих сердцем и делом место для настоящего
         </h1>
@@ -23,11 +24,11 @@
           <button class="hero__btn btn btn--primary" data-popup-open>
             Провести мероприятия
           </button>
-          <button class="hero__btn btn btn--primary">Стать арендатором</button>
+          <button class="hero__btn btn btn--outline">Стать арендатором</button>
         </span>
       </div>
 
-      <div class="about">
+      <div class="about" id="about">
         <span class="about__title">О нас</span>
 
         <div class="about__project">
@@ -40,12 +41,12 @@
           </p>
           <img
             class="about__project-image about__project-image--first"
-            src="images/project1.png"
+            src="assets/images/blog/drama-thather.jpg"
             alt="Project image 1"
           />
           <img
             class="about__project-image about__project-image--second"
-            src="images/project2.png"
+            src="assets/images/blog/rocking-radio.png"
             alt="Project image 2"
           />
         </div>
@@ -64,7 +65,7 @@
           <div class="about__example">
             <img
               class="about__example-image"
-              src="images/place1.png"
+              src="assets/images/blog/vr.png"
               alt="Place image 1"
             />
             <p class="about__example-text">
@@ -73,23 +74,19 @@
             </p>
             <a class="about__example-link" href="#">
               Смотреть
-              <img
-                class="about__example-link-icon"
-                src="images/arrow.png"
-                alt="Arrow image"
-              />
+              <img class="about__example-link-icon" src="assets/images/ui/arrow.svg" alt="" />
             </a>
           </div>
         </div>
       </div>
 
-      <div class="events">
+      <div class="events" id="events">
         <span class="events__title">Мероприятия</span>
 
         <div class="events__card events__card--nirvana">
           <img
             class="events__card-image"
-            src="src/assets/images/listing/Nirvana.png"
+            src="assets/images/listing/Nirvana.png"
             alt="Nirvana"
           />
           <a class="events__card-title" href="#">
@@ -107,7 +104,7 @@
         <div class="events__card events__card--howstuffworks">
           <img
             class="events__card-image"
-            src="src/assets/images/listing/HowStuffWorks.png"
+            src="assets/images/listing/HowStuffWorks.png"
             alt="HowStuffWorks"
           />
           <a class="events__card-title" href="#">
@@ -125,7 +122,7 @@
         <div class="events__card events__card--sade">
           <img
             class="events__card-image"
-            src="src/assets/images/listing/Sade.png"
+            src="assets/images/listing/Sade.png"
             alt="The Best of Sade"
           />
           <a class="events__card-title" href="#">
@@ -142,40 +139,24 @@
           <button
             class="events__pagination-btn events__pagination-btn--previous"
           >
-            <img
-              class="events__pagination-btn-icon"
-              src="images/left-arrow.png"
-              alt="Left Arrow"
-            />
+            <img class="events__pagination-btn-icon events__pagination-btn-icon--previous" src="assets/images/ui/arrow.svg" alt="" />
           </button>
-          <img
-            class="events__pagination-pages"
-            src="images/pagination-pages.png"
-            alt="Pagination Pages"
-          />
+          <span class="events__pagination-pages" aria-label="Страница 1 из 3">1　2　3</span>
           <button class="events__pagination-btn events__pagination-btn--next">
-            <img
-              class="events__pagination-btn-icon"
-              src="images/right-arrow.png"
-              alt="Right Arrow"
-            />
+            <img class="events__pagination-btn-icon" src="assets/images/ui/arrow.svg" alt="" />
           </button>
         </div>
       </div>
 
       @@include('blocks/blog-listing.html')
 
-      <div class="contacts">
+      <div class="contacts" id="contacts">
         <span class="contacts__title">Контакты</span>
 
         <div class="contacts__wrapper">
           <div class="contacts__cards">
             <div class="contacts__card">
-              <img
-                class="contacts__card-icon"
-                src="images/circle.png"
-                alt="Circle in black square"
-              />
+              <span class="contacts__card-icon" aria-hidden="true">⌖</span>
               <div class="contacts__card-info">
                 <h5 class="contacts__card-title">Томск, Красноармейская 146</h5>
                 <p class="contacts__card-text">2 этаж</p>
@@ -184,11 +165,7 @@
             </div>
 
             <div class="contacts__card">
-              <img
-                class="contacts__card-icon"
-                src="images/house.png"
-                alt="House in black square"
-              />
+              <span class="contacts__card-icon" aria-hidden="true">⌂</span>
               <div class="contacts__card-info">
                 <h5 class="contacts__card-title">Отдел аренды</h5>
                 <p class="contacts__card-text">8 (3822) 90-72-56</p>
@@ -197,11 +174,7 @@
             </div>
 
             <div class="contacts__card">
-              <img
-                class="contacts__card-icon"
-                src="images/star.png"
-                alt="Star in black square"
-              />
+              <span class="contacts__card-icon" aria-hidden="true">✦</span>
               <div class="contacts__card-info">
                 <h5 class="contacts__card-title">Отдел мероприятий</h5>
                 <p class="contacts__card-text">8 (3822) 90-72-56</p>
@@ -209,6 +182,7 @@
               </div>
             </div>
           </div>
+          <img class="contacts__map" src="assets/images/contacts/Map.png" alt="Карта проезда к арт-пространству LENNI в Томске" />
         </div>
       </div>
     </main>
@@ -218,7 +192,7 @@
       <span class="slogan__line">а мы вам поможем</span>
     </section>
 
-    <div class="double-separator"></div>
+    <div class="double-separator" aria-hidden="true"></div>
 
     @@include('blocks/page-footer.html')
     @@include('blocks/event-pp.html')

@@ -1,9 +1,15 @@
 .event {
+  max-width: 1450px;
+  margin: 0 auto;
   padding: 20px 0;
 
   &__title {
+    margin: 12px 0 34px;
     color: #222;
-    font-size: 32px;
+    font-family: @font2;
+    font-size: clamp(30px, 3vw, 46px);
+    font-weight: 400;
+    text-align: center;
   }
 
   &__section-title {
@@ -20,6 +26,9 @@
     line-height: 1.8;
   }
 
+  &__program,
+  &__description { max-width: 760px; }
+
   &__description {
     max-width: 900px;
     margin: 32px 0;
@@ -34,12 +43,23 @@
   }
 
   &__info {
-    display: flex;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 500px) minmax(0, 1fr);
+    grid-template-areas: "left image right";
     align-items: center;
-    justify-content: space-between;
-    gap: 24px;
-    margin: 16px 0 32px;
+    gap: 36px;
+    width: 100%;
+    max-width: 1120px;
+    margin: 20px auto 44px;
   }
+
+  &__info-item { position: relative; min-width: 0; padding: 18px 0; text-align: center; }
+  &__info-item:first-child { grid-area: left; }
+  &__info-item:last-child { grid-area: right; }
+  &__info-item::before { position: absolute; top: 50%; left: 0; right: 0; height: 1px; background: #aaa; content: ""; }
+  &__info-item h3 { position: relative; width: max-content; max-width: 100%; margin: 0 auto 8px; padding: 0 10px; background: #f5f5f3; font-family: @font3; font-size: 24px; font-weight: 300; line-height: 1.2; }
+  &__info-item h4 { position: relative; width: max-content; max-width: 100%; margin: 0 auto; padding: 0 10px; background: #f5f5f3; color: @gray-muted; font-size: 13px; font-weight: 400; }
+  &__info .event__image { grid-area: image; width: 100%; aspect-ratio: 1; object-fit: cover; }
 
   &__booking {
     display: grid;
@@ -50,7 +70,8 @@
     align-items: start;
     gap: 32px 48px;
     margin: 48px 0;
-    padding: 24px;
+    padding: 24px 0;
+    border-top: 1px solid #bbb;
   }
 
   &__booking-table {
@@ -139,18 +160,19 @@
 
   &__booking-form {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 8px;
+    grid-template-columns: 1fr;
+    gap: 2px;
     margin: 20px 0 32px;
+    max-height: 360px;
+    overflow-y: auto;
   }
 
   &__booking-form-item {
     display: flex;
-    min-height: 44px;
+    min-height: 28px;
     align-items: center;
     gap: 8px;
-    padding: 7px 9px;
-    border: 1px solid #bbb;
+    padding: 3px 4px;
     cursor: pointer;
 
     input {
@@ -159,10 +181,7 @@
     }
   }
 
-  &__booking-form-item.premium-table {
-    border-color: @red;
-    background: #fff7f5;
-  }
+  &__booking-form-item.premium-table { color: @red; }
 
   &__booking-form-item.booked {
     background-color: @gray;
@@ -172,6 +191,7 @@
 
   &__booking-legend {
     display: flex;
+    flex-direction: column;
     flex-wrap: wrap;
     gap: 10px 16px;
     color: #555;
@@ -180,7 +200,7 @@
 
   &__booking-legend > span { display: inline-flex; align-items: center; gap: 7px; }
   &__legend-swatch { width: 14px; height: 14px; border: 1px solid #999; background: #fff; }
-  &__legend-swatch--premium { border-color: @red; background: #fff7f5; }
+  &__legend-swatch--premium { border-color: @red; background: @red; }
   &__legend-swatch--booked { border-color: @gray-dark; background: @gray; }
 
   &__booking-tickets-title,
@@ -200,6 +220,10 @@
       margin: 0;
     }
   }
+
+  &__booking-title { margin-top: 0; font-size: 20px; }
+  &__restaurant-map img { display: block; width: min(100%, 110px); height: auto; object-fit: contain; }
+  &__restaurant-map-stage { width: min(100%, 140px) !important; }
 
   &__booking-total {
     margin-bottom: 20px;
@@ -293,12 +317,37 @@
   }
 }
 
-@media (max-width: 768px) {
+@media (max-width: 1024px) {
   .event__info {
-    align-items: flex-start;
-    flex-direction: column;
-    gap: 8px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas: "image image" "left right";
+    gap: 16px;
+    max-width: 560px;
   }
+
+  .event__info .event__image { width: min(100%, 440px); justify-self: center; grid-column: 1 / -1; }
+  .event__info-item h3 { font-size: 18px; }
+  .event__info-item h4 { font-size: 12px; }
+  .event__program,
+  .event__description { max-width: 100%; }
+}
+
+@media (max-width: @tablet-width) {
+  .event__info {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas: "image image" "left right";
+    gap: 16px;
+    max-width: 560px;
+  }
+
+  .event__info .event__image { width: min(100%, 440px); justify-self: center; grid-column: 1 / -1; }
+  .event__info-item h3 { font-size: 18px; }
+  .event__info-item h4 { font-size: 12px; }
+
+  .event__program,
+  .event__description { max-width: 100%; }
+
+  .event__title { font-size: clamp(26px, 6vw, 36px); }
 
   .event__booking {
     grid-template-columns: minmax(0, 1fr);
@@ -309,7 +358,7 @@
       "info";
     gap: 24px;
     margin: 32px 0;
-    padding: 16px;
+    padding: 16px 0;
   }
 
   .event__restaurant-map {

@@ -7,17 +7,12 @@
     <title>LENNI | Мероприятие</title>
   </head>
   <body>
-    <header class="header">
-      <img class="header__logo" src="images/logo.png" alt="Logo" />
-
-      <nav class="header__nav">
-        <a class="header__link" href="events.html">Мероприятия</a>
-        <a class="header__link" href="index.html#blog">Блог</a>
-        <a class="header__link" href="index.html#about">О нас</a>
-        <a class="header__link" href="index.html#contacts">Контакты</a>
-      </nav>
-      <button class="header__btn btn btn--outline">Войти</button>
-    </header>
+    @@include('blocks/page-header.html', {
+      "events-link": "events.html#events",
+      "blog-link": "index.html#blog",
+      "about-link": "index.html#about",
+      "contacts-link": "index.html#contacts"
+    })
 
     <div class="breadcrumbs">
       <p class="breadcrumbs__text">
@@ -31,23 +26,19 @@
 
         <section class="event__info">
           <div class="event__info-item">
-            <img src="src/assets/images/separator.png" alt="separator" />
             <h3>16/12/2026</h3>
-            <h4>Кафе "Птичка"</h4>
-            <img src="src/assets/images/separator.png" alt="separator" />
+            <h4>Кафе «Птичка»</h4>
           </div>
 
           <img
             class="event__image"
-            src="images/events/event3.jpg"
-            alt="Мероприятие 1"
+            src="assets/images/listing/Sade.png"
+            alt="Портрет Sade"
           />
 
           <div class="event__info-item">
-            <img src="src/assets/images/separator.png" alt="separator" />
             <h3>20:00 начало</h3>
             <h4>Ленина 10 | 2 этаж</h4>
-            <img src="src/assets/images/separator.png" alt="separator" />
           </div>
         </section>
 
@@ -94,7 +85,7 @@
         <div class="event__booking">
           <div class="event__booking-table">
             <div class="event__booking-selection">
-              <h5 class="event_booking-title">Забронировать столик</h5>
+              <h2 class="event__section-title event__booking-title">Забронировать столик</h2>
 
               <form class="event__booking-form">
                 <label class="event__booking-form-item premium-table"><input type="checkbox" name="tables[]" value="1" /><span>1 стол</span></label>
@@ -121,19 +112,19 @@
                 Ваши пригласительные билеты
               </h5>
               <div class="event__booking-tickets">
-                <span class="event__booking-premium-tickets">
+                <div class="event__booking-premium-tickets">
                   <p>9 шт. | 1400 ₽</p>
                   <p><b>12 600 ₽</b></p>
-                </span>
-                <span class="event__booking-basic-tickets">
+                </div>
+                <div class="event__booking-basic-tickets">
                   <p>4 шт. | 1250 ₽</p>
                   <p><b>5000 ₽</b></p>
-                </span>
+                </div>
               </div>
-              <span class="event__booking-total">
+              <div class="event__booking-total">
                 <span class="left">Сумма</span>
                 <span class="right">17 600 ₽</span>
-              </span>
+              </div>
 
               <button class="event__booking-btn btn btn--primary">
                 Купить билеты
@@ -218,7 +209,7 @@
               </div>
             </div>
 
-            <div class="event__booking˝-info-note">
+            <div class="event__booking-info-note">
               <h5>Примечание</h5>
               <div class="event__booking-info-note-item">
                 <span class="two-circles" aria-hidden="true"></span>
@@ -236,28 +227,6 @@
 
     <div class="double-separator"></div>
 
-    <footer class="footer">
-      <div class="footer__more">
-        <div class="footer__nav">
-          <a class="footer__link" href="#">Календарь мероприятий</a>
-          <a class="footer__link" href="#">Провести мероприятие</a>
-          <a class="footer__link" href="#">Стать арендатором</a>
-          <a class="footer__link" href="#">Наши проекты</a>
-          <a class="footer__link" href="#">Контакты</a>
-        </div>
-
-        <span class="footer__copyright">© Millennials 2025</span>
-
-        <div class="footer__docs">
-          <p class="footer__docs-item">Политика конфиденциальности</p>
-          <p class="footer__docs-item">Cookies</p>
-        </div>
-      </div>
-
-      <div class="footer__socials">
-        <img class="footer__social-icon" src="images/vk.png" alt="VK" />
-        <img class="footer__social-icon" src="images/max.png" alt="Max" />
-      </div>
-    </footer>
+    @@include('blocks/page-footer.html')
   </body>
 </html>

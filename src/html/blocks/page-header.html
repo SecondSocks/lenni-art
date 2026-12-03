@@ -1,5 +1,18 @@
 <header class="header">
-  <img class="header__logo" src="images/logo.png" alt="Logo" />
+  <a href="index.html" aria-label="LENNI — главная"><img class="header__logo" src="assets/images/logo.png" alt="LENNI" /></a>
+
+  <button class="header__btn btn btn--outline" type="button" aria-label="Войти">
+    <svg class="header__account-icon" viewBox="0 0 24 24" aria-hidden="true">
+      <circle cx="12" cy="8" r="3.5" />
+      <path d="M4.5 21c.7-4.1 3.5-6.2 7.5-6.2s6.8 2.1 7.5 6.2" />
+    </svg>
+    <span>Войти</span>
+  </button>
+
+  <input class="header__menu-toggle" id="header-menu-toggle" type="checkbox" aria-label="Открыть меню" />
+  <label class="header__burger" for="header-menu-toggle" aria-label="Открыть или закрыть меню">
+    <span></span><span></span><span></span>
+  </label>
 
   <nav class="header__nav">
     <a class="header__link" href="@@events-link">Мероприятия</a>
@@ -7,5 +20,25 @@
     <a class="header__link" href="@@about-link">О нас</a>
     <a class="header__link" href="@@contacts-link">Контакты</a>
   </nav>
-  <button class="header__btn btn btn--outline">Войти</button>
 </header>
+<script>
+  (() => {
+    const header = document.currentScript.previousElementSibling;
+    const toggle = header.querySelector('.header__menu-toggle');
+    const nav = header.querySelector('.header__nav');
+    toggle.addEventListener('change', () => {
+      document.body.classList.toggle('menu-open', toggle.checked);
+      toggle.setAttribute('aria-label', toggle.checked ? 'Закрыть меню' : 'Открыть меню');
+    });
+    nav.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => {
+      toggle.checked = false;
+      toggle.dispatchEvent(new Event('change'));
+    }));
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && toggle.checked) {
+        toggle.checked = false;
+        toggle.dispatchEvent(new Event('change'));
+      }
+    });
+  })();
+</script>
