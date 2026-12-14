@@ -16,8 +16,7 @@
 
     <button class="header__btn btn btn--outline" type="button" aria-label="Войти">
       <svg class="header__account-icon" viewBox="0 0 24 24" aria-hidden="true">
-        <circle cx="12" cy="8" r="3.5" />
-        <path d="M4.5 21c.7-4.1 3.5-6.2 7.5-6.2s6.8 2.1 7.5 6.2" />
+        <use href="assets/icons/symbols.svg#account"></use>
       </svg>
       <span>Войти</span>
     </button>
@@ -76,8 +75,8 @@
         </div>
 
         <picture class="event__picture">
-          <source type="image/webp" srcset="assets/images/listing/Sade-280.webp 280w, assets/images/listing/Sade-406.webp 406w" sizes="(max-width: 600px) 80vw, (max-width: 768px) 250px, 500px" />
-          <img class="event__image" src="assets/images/listing/Sade.png" alt="Портрет Sade" />
+          <source type="image/webp" srcset="assets/images/event/sade-250.webp 250w, assets/images/event/sade-520.webp 520w" sizes="(max-width: 600px) calc(88vw - 35.2px), (max-width: 768px) 250px, min(calc(51vw - 40.8px), clamp(440px, 35.5vw, 520px))" />
+          <img class="event__image" width="520" height="520" src="assets/images/listing/Sade.png" alt="Портрет Sade" />
         </picture>
 
         <div class="event__info-item">
@@ -256,7 +255,9 @@
     </div>
   </main>
 
-  <div class="double-separator"></div>
+  <svg class="double-separator" aria-hidden="true">
+    <use href="assets/icons/symbols.svg#double-separator"></use>
+  </svg>
 
   <footer class="footer">
     <div class="footer__more">

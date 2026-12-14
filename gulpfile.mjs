@@ -141,13 +141,7 @@ function images() {
 function svgSprite() {
   return gulp
     .src(resources.svgSprite)
-    .pipe(
-      svgmin({
-        js2svg: {
-          pretty: true,
-        },
-      }),
-    )
+    .pipe(svgmin())
     .pipe(
       svgstore({
         inlineSvg: true,

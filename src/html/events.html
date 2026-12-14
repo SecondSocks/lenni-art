@@ -23,7 +23,9 @@
         <h1 class="events__title">Мероприятия</h1>
 
         <div class="events__cards">
-          @@include('blocks/event-cards.html')
+          @@include('blocks/event-cards.html', {
+            "cardSizes": "(max-width: 600px) calc(100vw - 40px), (max-width: 768px) calc(50vw - 45px), (max-width: 900px) calc(50vw - 55px), min(406px, calc((100vw - 80px - clamp(60px, 6vw, 116px)) / 3))"
+          })
         </div>
 
         <div class="events__show-more">
@@ -101,7 +103,9 @@
 			</div>
     </main>
 
-    <div class="double-separator"></div>
+    <svg class="double-separator" aria-hidden="true">
+      <use href="assets/icons/symbols.svg#double-separator"></use>
+    </svg>
 
     @@include('blocks/page-footer.html', { "hasFeedback": false })
     @@include('blocks/event-pp.html')

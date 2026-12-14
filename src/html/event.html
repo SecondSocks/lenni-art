@@ -33,10 +33,10 @@
           <picture class="event__picture">
             <source
               type="image/webp"
-              srcset="assets/images/listing/Sade-280.webp 280w, assets/images/listing/Sade-406.webp 406w"
-              sizes="(max-width: 600px) 80vw, (max-width: 768px) 250px, 500px"
+              srcset="assets/images/event/sade-250.webp 250w, assets/images/event/sade-520.webp 520w"
+              sizes="(max-width: 600px) calc(88vw - 35.2px), (max-width: 768px) 250px, min(calc(51vw - 40.8px), clamp(440px, 35.5vw, 520px))"
             />
-            <img class="event__image" src="assets/images/listing/Sade.png" alt="Портрет Sade" />
+            <img class="event__image" width="520" height="520" src="assets/images/listing/Sade.png" alt="Портрет Sade" />
           </picture>
 
           <div class="event__info-item">
@@ -225,7 +225,9 @@
       </div>
     </main>
 
-    <div class="double-separator"></div>
+    <svg class="double-separator" aria-hidden="true">
+      <use href="assets/icons/symbols.svg#double-separator"></use>
+    </svg>
 
     @@include('blocks/page-footer.html')
   </body>
