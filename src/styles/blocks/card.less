@@ -1,0 +1,42 @@
+.card {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+
+  &__img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+  }
+
+  &__title {
+    display: block;
+    margin: 20px 0 12px;
+    color: @black;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.35;
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+
+  &__description {
+    flex-grow: 1;
+    margin: 0 0 16px;
+    color: @gray-text;
+    font-size: 16px;
+    line-height: 1.5;
+  }
+
+  &__date {
+    display: block;
+    margin-top: auto;
+    color: @gray-muted;
+    font-size: 14px;
+  }
+}

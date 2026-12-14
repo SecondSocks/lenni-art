@@ -1,0 +1,46 @@
+// Content and footer share a centered 1334px frame in both event layouts.
+body {
+  padding-inline: max(40px, calc((100% - 1334px) / 2));
+  background: radial-gradient(ellipse at 4% 28%, #f5f5f5 0, transparent 62%), #dedede;
+}
+
+.footer {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  grid-template-areas: "nav . subscribe" "copyright social brand" "docs social brand";
+  align-items: end;
+  gap: 12px 24px;
+  padding: 58px 0 40px;
+
+  &__more, &__feedback { display: contents; }
+  &__nav { grid-area: nav; border-left: 4px solid @red; padding-left: 22px; gap: 14px; }
+  &__feedback-form { grid-area: subscribe; align-self: start; width: min(100%, 410px); justify-self: end; }
+  &__socials { grid-area: social; justify-self: center; }
+  &__docs { grid-area: docs; flex-direction: row; gap: 28px; }
+  &__docs-item { margin: 0; }
+  &__copyright { grid-area: copyright; margin-top: 36px; }
+  &__brand { grid-area: brand; flex-direction: row; justify-content: end; align-items: center; }
+}
+
+@media (max-width: @tablet-width) {
+  body { padding-inline: 30px; }
+  .footer {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas: "nav subscribe" "social social" "copyright ." "docs brand";
+    &__socials { margin-block: 36px; }
+    &__copyright { margin: 0; }
+  }
+}
+
+@media (max-width: @mobile-width) {
+  body { padding-inline: 20px; }
+  .breadcrumbs { display: none; }
+  .footer {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "nav" "subscribe" "social" "docs" "copyright" "brand";
+    gap: 24px;
+    &__feedback-form { justify-self: stretch; margin-top: 24px; }
+    &__docs { flex-direction: column; gap: 12px; }
+    &__copyright, &__brand { justify-self: end; }
+  }
+}

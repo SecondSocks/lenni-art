@@ -1,8 +1,8 @@
-<section class="event-popup" id="event-popup" aria-labelledby="event-popup-title" hidden>
+<dialog class="event-popup" id="event-popup" aria-labelledby="event-popup-title">
   <div class="event-popup__backdrop" data-popup-close></div>
-  <div class="event-popup__dialog" role="dialog" aria-modal="true" aria-labelledby="event-popup-title">
+  <div class="event-popup__dialog">
     <div class="event-popup__topline">
-      <h2 class="event-popup__title" id="event-popup-title">
+      <h2 class="event-popup__title" id="event-popup-title" tabindex="-1">
         Заполните форму<br />и мы подберем площадку
       </h2>
       <button class="event-popup__close" type="button" aria-label="Закрыть форму" data-popup-close>×</button>
@@ -33,7 +33,10 @@
         <fieldset class="event-popup__group event-popup__date-group">
           <legend class="event-popup__legend">Дата проведения:</legend>
           <div class="event-popup__date-control">
-            <input class="event-popup__date-input" type="text" name="date" inputmode="numeric" placeholder="ДД.ММ.ГГ" pattern="[0-9]{2}\.[0-9]{2}\.[0-9]{2}" aria-label="Дата проведения, день месяц год" autocomplete="off" required />
+            <input name="day" aria-label="День" placeholder="ДД" inputmode="numeric" pattern="0?[1-9]|[12][0-9]|3[01]" maxlength="2" required />
+            <input name="month" aria-label="Месяц" placeholder="ММ" inputmode="numeric" pattern="0?[1-9]|1[0-2]" maxlength="2" required />
+            <input name="year" aria-label="Год" placeholder="ГГГГ" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" required />
+            <input name="date" type="hidden" />
             <button class="event-popup__calendar-toggle" type="button" aria-label="Открыть календарь" aria-expanded="false">▦</button>
           </div>
           <div class="event-popup__calendar" aria-label="Выберите дату" hidden>
@@ -88,4 +91,4 @@
       </div>
     </form>
   </div>
-</section>
+</dialog>

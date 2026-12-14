@@ -1,5 +1,12 @@
 <article class="card">
-  <img class="card__img" src="@@image" alt="@@alt" />
+  <picture class="card__picture">
+    <source
+      type="image/webp"
+      srcset="@@imageWebpSmall 280w, @@imageWebp 406w"
+      sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw"
+    />
+    <img class="card__img" src="@@image" alt="@@alt" />
+  </picture>
   <a class="card__title" href="@@link">@@title</a>
   <p class="card__description">@@description</p>
   <span class="card__date">@@date</span>

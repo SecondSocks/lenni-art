@@ -4,11 +4,20 @@
   inset: 0;
   display: grid;
   overflow: auto;
-  place-items: center;
-  padding: 24px;
-  background: rgba(0, 0, 0, 0.72);
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  place-items: start center;
+  padding: 90px max(44px, 5vw) 44px;
+  border: 0;
+  background: transparent;
+  overscroll-behavior: contain;
 
-  &[hidden] {
+  &::backdrop { background: rgba(0,0,0,.42); backdrop-filter: blur(6px); }
+
+  &:not([open]) {
     display: none;
   }
 
@@ -22,8 +31,8 @@
     z-index: 1;
     width: min(100%, 1214px);
     overflow: visible;
-    padding: 0 80px 28px;
-    background-color: #e6e6e6;
+    padding: 0 clamp(40px, 8.3vw, 170px) 40px;
+    background-color: #dedede;
     background-image:
       repeating-linear-gradient(
         0deg,
@@ -39,7 +48,7 @@
         transparent 1px,
         transparent 4px
       );
-    box-shadow: 0 12px 48px rgba(0, 0, 0, 0.25);
+
   }
 
   &__topline {
@@ -51,15 +60,16 @@
 
   &__title {
     position: relative;
+    outline: none;
     top: -40px;
-    left: 0;
+    left: -52px;
     width: 596px;
     max-width: min(596px, calc(100% - 110px));
     margin: 0;
     padding: 12px 80px;
     background: #201e1e;
     color: #fff;
-    font-family: @font3;
+    font-family: @font2;
     font-size: 22px;
     font-weight: 400;
     line-height: 1.35;
@@ -70,7 +80,7 @@
     position: absolute;
     z-index: 2;
     top: -30px;
-    right: -110px;
+    right: calc(-1 * clamp(40px, 8.3vw, 170px) - 30px);
     display: grid;
     width: 60px;
     height: 60px;
@@ -89,9 +99,8 @@
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 22px 56px;
-    max-height: calc(100dvh - 190px);
-    margin-top: 48px;
-    overflow-y: auto;
+    margin-top: 0;
+    padding-top: 108px;
     padding-bottom: 20px;
   }
   &__column {
@@ -145,7 +154,7 @@
   &__field input,
   &__field select,
   &__field textarea,
-  &__date-inputs input {
+  &__date-control input {
     width: 100%;
     min-width: 0;
     border: 0;
@@ -168,36 +177,26 @@
     margin-top: 24px;
   }
   &__date-control {
-    display: flex;
-    width: min(100%, 280px);
-  }
-  &__date-input {
-    height: 56px;
-    flex: 1;
-    min-width: 0;
-    padding: 0 18px;
-    border: 0;
-    border-radius: 5px 0 0 5px;
-    background: #fff;
-    color: #222;
-    font: inherit;
-    outline-color: @red;
+    display: grid;
+    grid-template-columns: minmax(0, 55px) minmax(0, 55px) minmax(0, 90px) 24px;
+    align-items: center;
+    gap: 8px;
+
+    input { height: 56px; padding: 0; text-align: center; }
   }
   &__calendar-toggle {
-    width: 52px;
+    padding: 0;
     border: 0;
-    border-radius: 0 5px 5px 0;
-    background: #fff;
-    color: #333;
-    font-size: 22px;
+    background: transparent;
+    font-size: 20px;
     cursor: pointer;
   }
   &__calendar {
     position: absolute;
     z-index: 2;
-    top: 105px;
+    top: calc(100% + 6px);
     left: 0;
-    width: 280px;
+    width: min(280px, 100%);
     padding: 0 12px 14px;
     border-radius: 5px;
     background: #fff;
@@ -232,7 +231,7 @@
   &__calendar-grid span,
   &__calendar-grid button {
     display: grid;
-    width: 32px;
+    width: min(32px, 100%);
     height: 34px;
     place-items: center;
     font-weight: 700;
@@ -319,79 +318,39 @@
   }
 }
 
-@media (max-width: 700px) {
-  .event-popup {
-    padding: 0;
-  }
-  .event-popup__dialog {
-    width: 100%;
-    padding: 0 20px 24px;
-  }
-  .event-popup__topline {
-    height: 0;
-    margin: 0;
-  }
-  .event-popup__title {
-    left: 0;
-    width: calc(100% - 60px);
-    max-width: none;
-    top: -30px;
-    padding: 10px 16px;
-    font-size: 16px;
-  }
-  .event-popup__close {
-    top: -24px;
-    right: -24px;
-    width: 48px;
-    height: 48px;
-  }
-  .event-popup__form {
-    grid-template-columns: 1fr;
-    gap: 24px;
-    max-height: calc(100dvh - 130px);
-    margin-top: 40px;
-  }
-  .event-popup__contacts {
-    grid-column: auto;
-  }
-  .event-popup__contact-grid {
-    grid-template-columns: 1fr;
-    gap: 0;
-  }
-  .event-popup__date-group {
-    margin-top: 20px;
-  }
-  .event-popup__field--wide,
-  .event-popup__agreement,
-  .event-popup__actions {
-    grid-column: auto;
-  }
-  .event-popup__actions {
-    grid-template-columns: 1fr;
-    gap: 20px;
-  }
-  .event-popup__calendar {
-    top: 105px;
-    max-width: calc(100vw - 48px);
-  }
+@media (min-width: 769px) and (max-width: @wide-width) {
+  .event-popup { padding-inline: 7.5vw; }
+  .event-popup__dialog { padding-inline: 10vw; }
+  .event-popup__close { right: calc(-10vw - 30px); }
 }
 
-@media (max-height: 760px) and (min-width: 701px) {
-  .event-popup__dialog {
-    padding-bottom: 20px;
+body:has(.event-popup[open]) { overflow: hidden; }
+
+@media (max-width: @tablet-width) {
+  .event-popup { padding: 72px 40px 32px; }
+  .event-popup__dialog { padding-inline: 40px; }
+  .event-popup__title { left: -24px; padding-inline: 16px; max-width: 85%; }
+  .event-popup__close { right: -60px; }
+  .event-popup__form { gap: 22px 30px; }
+  .event-popup__contact-grid, .event-popup__actions { column-gap: 30px; }
+}
+
+@media (max-width: @mobile-width) {
+  .event-popup { padding: 80px 20px 30px; }
+  .event-popup__dialog { min-width: 0; padding: 0 20px 32px; }
+  .event-popup__title {
+    top: -30px;
+    left: -6px;
+    width: calc(100% - 14px);
+    max-width: none;
+    padding: 12px 20px;
+    font-size: 16px;
   }
-  .event-popup__form {
-    gap: 14px 40px;
-    max-height: calc(100dvh - 150px);
-    margin-top: 42px;
-  }
-  .event-popup__contacts {
-    margin-top: 0;
-  }
-  .event-popup__field {
-    margin-bottom: 10px;
-  }
-  .event-popup__field--wide textarea {
-    min-height: 90px;
-  }
+  .event-popup__close { width: 36px; height: 36px; right: -38px; top: -18px; font-size: 24px; }
+  .event-popup__form { grid-template-columns: minmax(0, 1fr); gap: 32px; padding: 90px 0 0; }
+  .event-popup__contact-grid, .event-popup__actions { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .event-popup__radio { gap: 16px; min-height: 38px; }
+  .event-popup__field--wide textarea { min-height: 230px; }
+  .event-popup__agreement { align-items: start; }
+  .event-popup__calendar { width: 100%; }
 }

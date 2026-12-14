@@ -1,5 +1,12 @@
 <article class="blog__card">
-  <img class="blog__card-image" src="@@image" alt="@@alt" />
+  <picture class="blog__card-picture">
+    <source
+      type="image/webp"
+      srcset="@@imageWebpSmall 320w, @@imageWebp 464w"
+      sizes="(max-width: 700px) 100vw, 40vw"
+    />
+    <img class="blog__card-image" src="@@image" alt="@@alt" />
+  </picture>
 
   <div class="blog__card-content">
     <time class="blog__card-date" datetime="@@datetime">@@date</time>
@@ -9,7 +16,7 @@
     <div class="blog__card-body">
       <p class="blog__card-description">@@description</p>
       <a class="blog__card-btn" href="@@link" aria-label="Читать статью">
-        <img class="blog__card-btn-icon" src="assets/images/ui/arrow.svg" alt="" />
+        <svg class="blog__card-btn-icon" aria-hidden="true"><use href="assets/icons/symbols.svg#arrow" /></svg>
       </a>
     </div>
   </div>

@@ -61,7 +61,7 @@
 
   <main>
     <div class="hero" id="home">
-      <h1 class="hero__title">Арт - пространство</h1>
+      <h1 class="hero__title">Арт — пространство</h1>
       <div class="hero__wordmark" aria-label="LENNI">LENNI</div>
       <h1 class="hero__title">
         для людей, горящих сердцем и делом место для настоящего
@@ -70,7 +70,7 @@
       <h3 class="hero__subtitle">Я хочу</h3>
       <span class="hero__actions">
         <button class="hero__btn btn btn--primary" data-popup-open>
-          Провести мероприятия
+          Провести мероприятие
         </button>
         <button class="hero__btn btn btn--outline">Стать арендатором</button>
       </span>
@@ -79,7 +79,7 @@
     <div class="about" id="about">
       <span class="about__title">О нас</span>
 
-      <div class="about__project">
+      <div class="about__story">
         <h2 class="about__project-title">Проект «Millennials»</h2>
         <p class="about__project-text">
           Вдохновлен молодыми идейными людьми, увлеченными творчеством,
@@ -87,11 +87,9 @@
           талант и стремление, у нас возможность помочь им воплотить их мечту
           в реальность.
         </p>
-        <img class="about__project-image about__project-image--first" src="assets/images/blog/drama-thather.jpg" alt="Project image 1" />
-        <img class="about__project-image about__project-image--second" src="assets/images/blog/rocking-radio.png" alt="Project image 2" />
-      </div>
+        <img class="about__project-image about__project-image--first" src="assets/images/about/about-large.jpg" alt="Выступление группы на сцене" />
+        <img class="about__project-image about__project-image--second" src="assets/images/about/about-small.png" alt="Экспозиция в выставочном зале" />
 
-      <div class="about__places">
         <h2 class="about__places-title">
           Мы предоставляем площади для вашего мероприятия
         </h2>
@@ -101,80 +99,114 @@
           молодым ребятам сделать первые шаги к своей мечте и рассказать всем
           о том, что их волнует.
         </p>
+      </div>
 
-        <div class="about__example">
-          <img class="about__example-image" src="assets/images/blog/vr.png" alt="Place image 1" />
-          <p class="about__example-text">
-            Мы уже успешно организовали и провели более 100 проектов.
-            Посмотрите, как это было классно.
-          </p>
-          <a class="about__example-link" href="#">
-            Смотреть
-            <img class="about__example-link-icon" src="assets/images/ui/arrow.svg" alt="" />
-          </a>
-        </div>
+      <div class="about__example">
+        <img class="about__example-image" src="assets/images/millenials/3.png" alt="Мероприятие в зале Millennials" />
+        <p class="about__example-text">
+          Мы уже успешно организовали и провели более 100 проектов.
+          Посмотрите, как это было классно.
+        </p>
+        <a class="about__example-link" href="events.html">
+          Смотреть
+          <svg class="about__example-link-icon" aria-hidden="true">
+            <use href="assets/icons/symbols.svg#arrow" />
+          </svg>
+        </a>
       </div>
     </div>
 
     <div class="events" id="events">
       <span class="events__title">Мероприятия</span>
 
-      <div class="events__card events__card--nirvana">
-        <img class="events__card-image" src="assets/images/listing/Nirvana.png" alt="Nirvana" />
-        <a class="events__card-title" href="#">
-          <h3 class="events__card-title-text">
-            Собираемся и слушаем альбом Nirvana. Nirvana
-          </h3>
-        </a>
-        <p class="events__card-description">
-          Это третий альбом группы, выпущенный после смерти Курта Кобейна и
-          первый, содержащий студийный материал.
-        </p>
-        <span class="events__card-date">07.12.2026 | начало 18.00</span>
-      </div>
+      <div class="events__track" id="events-track" tabindex="0" role="region" aria-label="Карусель мероприятий">
+        <article class="card">
+          <picture class="card__picture">
+            <source type="image/webp" srcset="assets/images/listing/Nirvana-280.webp 280w, assets/images/listing/Nirvana-406.webp 406w" sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw" />
+            <img class="card__img" src="assets/images/listing/Nirvana.png" alt="Мероприятие 1" />
+          </picture>
+          <a class="card__title" href="#">Собираемся и слушаем альбом Nirvana. Nirvana</a>
+          <p class="card__description">Это третий альбом группы, выпущенный после смерти Курта Кобейна и первый, содержащий студийный материал.</p>
+          <span class="card__date">07.12.2026 | начало 18.00</span>
+        </article>
 
-      <div class="events__card events__card--howstuffworks">
-        <img class="events__card-image" src="assets/images/listing/HowStuffWorks.png" alt="HowStuffWorks" />
-        <a class="events__card-title" href="#">
-          <h3 class="events__card-title-text">
-            Есть тема, нужно обсудить с HowStuffWorks
-          </h3>
-        </a>
-        <p class="events__card-description">
-          Один из самых популярных подкастов в мире. В нём авторы объясняют,
-          как устроены разные вещи.
-        </p>
-        <span class="events__card-date">14.12.2026 | начало 18.30</span>
-      </div>
+        <article class="card">
+          <picture class="card__picture">
+            <source type="image/webp" srcset="assets/images/listing/HowStuffWorks-280.webp 280w, assets/images/listing/HowStuffWorks-406.webp 406w" sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw" />
+            <img class="card__img" src="assets/images/listing/HowStuffWorks.png" alt="Мероприятие 2" />
+          </picture>
+          <a class="card__title" href="#">Есть тема, нужно обсудить с HowStuffWorks</a>
+          <p class="card__description">Один из самых популярных подкастов в мире. В нём авторы объясняют, как устроены разные вещи.</p>
+          <span class="card__date">14.12.2026 | начало 18.30</span>
+        </article>
 
-      <div class="events__card events__card--sade">
-        <img class="events__card-image" src="assets/images/listing/Sade.png" alt="The Best of Sade" />
-        <a class="events__card-title" href="#">
-          <h3 class="events__card-title-text">Вечер | The Best of Sade</h3>
-        </a>
-        <p class="events__card-description">
-          Музыка группы имеет эклектичный характер, сочетая в себе элементы
-          музыки соул, джаза, ритм-блюза и фанка.
-        </p>
-        <span class="events__card-date">16.12.2026 | начало 20.00</span>
+        <article class="card">
+          <picture class="card__picture">
+            <source type="image/webp" srcset="assets/images/listing/Sade-280.webp 280w, assets/images/listing/Sade-406.webp 406w" sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw" />
+            <img class="card__img" src="assets/images/listing/Sade.png" alt="Мероприятие 3" />
+          </picture>
+          <a class="card__title" href="event.html">Вечер | The Best of Sade</a>
+          <p class="card__description">Музыка группы имеет эклектичный характер, сочетая в себе элементы музыки соул, джаза, ритм-блюза и фанка.</p>
+          <span class="card__date">16.12.2026 | начало 20.00</span>
+        </article>
+
+        <article class="card">
+          <picture class="card__picture">
+            <source type="image/webp" srcset="assets/images/listing/Malevich-280.webp 280w, assets/images/listing/Malevich-406.webp 406w" sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw" />
+            <img class="card__img" src="assets/images/listing/Malevich.png" alt="Мероприятие 4" />
+          </picture>
+          <a class="card__title" href="#">Выставка Малевича в Томске</a>
+          <p class="card__description">Это будет самая полная выставка с 1988 года, того времени, когда впервые заговорили о Малевиче. Экспозиция займёт два этажа павильона.</p>
+          <span class="card__date">23.12.2026 | начало 20.00</span>
+        </article>
+
+        <article class="card">
+          <picture class="card__picture">
+            <source type="image/webp" srcset="assets/images/listing/Tatler-280.webp 280w, assets/images/listing/Tatler-406.webp 406w" sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw" />
+            <img class="card__img" src="assets/images/listing/Tatler.png" alt="Мероприятие 5" />
+          </picture>
+          <a class="card__title" href="#">Мастер — класс по студийной съемке от Tatler</a>
+          <p class="card__description">Фотографы издания расскажут, как им удается создавать потрясающие кадры и что может испортить весь процесс.</p>
+          <span class="card__date">25.12.2026 | начало 13.00</span>
+        </article>
+
+        <article class="card">
+          <picture class="card__picture">
+            <source type="image/webp" srcset="assets/images/listing/TheHatters-280.webp 280w, assets/images/listing/TheHatters-406.webp 406w" sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw" />
+            <img class="card__img" src="assets/images/listing/TheHatters.png" alt="Мероприятие 6" />
+          </picture>
+          <a class="card__title" href="#">Повесилимся на славу на концерте The Hatters</a>
+          <p class="card__description">Российская джипси-фолк-рок группа, основанная в 2016 году в Санкт-Петербурге. В основной состав группы входят Юрий Музыченко</p>
+          <span class="card__date">27.12.2026 | начало 10.00</span>
+        </article>
+
+
       </div>
 
       <div class="events__pagination">
-        <button class="events__pagination-btn events__pagination-btn--previous">
-          <img class="events__pagination-btn-icon events__pagination-btn-icon--previous" src="assets/images/ui/arrow.svg" alt="" />
+        <button aria-label="Предыдущая страница" class="events__pagination-btn events__pagination-btn--previous">
+          <svg class="events__pagination-btn-icon events__pagination-btn-icon--previous" aria-hidden="true">
+            <use href="assets/icons/symbols.svg#arrow" />
+          </svg>
         </button>
-        <span class="events__pagination-pages" aria-label="Страница 1 из 3">1　2　3</span>
-        <button class="events__pagination-btn events__pagination-btn--next">
-          <img class="events__pagination-btn-icon" src="assets/images/ui/arrow.svg" alt="" />
+        <div class="events__pagination-pages" role="group" aria-label="Страницы карусели"></div>
+        <button aria-label="Следующая страница" class="events__pagination-btn events__pagination-btn--next">
+          <svg class="events__pagination-btn-icon" aria-hidden="true">
+            <use href="assets/icons/symbols.svg#arrow" />
+          </svg>
         </button>
       </div>
+      <a class="events__all" href="events.html">Смотреть все</a>
     </div>
 
     <section class="blog" id="blog">
       <h2 class="blog__title">Блог</h2>
 
       <article class="blog__card">
-        <img class="blog__card-image" src="assets/images/blog/drama-thather.jpg" alt="Blog image 1" />
+        <picture class="blog__card-picture">
+          <source type="image/webp" srcset="assets/images/blog/drama-thather-320.webp 320w, assets/images/blog/drama-thather-464.webp 464w" sizes="(max-width: 700px) 100vw, 40vw" />
+          <img class="blog__card-image" src="assets/images/blog/drama-thather.jpg" alt="Blog image 1" />
+        </picture>
 
         <div class="blog__card-content">
           <time class="blog__card-date" datetime="2026-11-26">26.11.2026</time>
@@ -184,7 +216,9 @@
           <div class="blog__card-body">
             <p class="blog__card-description">Организовывая фотосессию для локального бренда одежды мы смогли воплотить все пожелания заказчика и у нас получилась отличная работа. Смотрите как это было</p>
             <a class="blog__card-btn" href="#" aria-label="Читать статью">
-              <img class="blog__card-btn-icon" src="assets/images/ui/arrow.svg" alt="" />
+              <svg class="blog__card-btn-icon" aria-hidden="true">
+                <use href="assets/icons/symbols.svg#arrow" />
+              </svg>
             </a>
           </div>
         </div>
@@ -193,7 +227,10 @@
       <div class="blog__separator"></div>
 
       <article class="blog__card">
-        <img class="blog__card-image" src="assets/images/blog/vr.png" alt="Blog image 2" />
+        <picture class="blog__card-picture">
+          <source type="image/webp" srcset="assets/images/blog/vr-320.webp 320w, assets/images/blog/vr-464.webp 464w" sizes="(max-width: 700px) 100vw, 40vw" />
+          <img class="blog__card-image" src="assets/images/blog/vr.png" alt="Blog image 2" />
+        </picture>
 
         <div class="blog__card-content">
           <time class="blog__card-date" datetime="2026-11-05">05.11.2026</time>
@@ -203,7 +240,9 @@
           <div class="blog__card-body">
             <p class="blog__card-description">Клуб виртуальной реальности - это другие миры. яркие эмоции. новый опыт. ... Мы предоставляем нашим клиентам лучший игровой VR-опыт в Томске.</p>
             <a class="blog__card-btn" href="#" aria-label="Читать статью">
-              <img class="blog__card-btn-icon" src="assets/images/ui/arrow.svg" alt="" />
+              <svg class="blog__card-btn-icon" aria-hidden="true">
+                <use href="assets/icons/symbols.svg#arrow" />
+              </svg>
             </a>
           </div>
         </div>
@@ -212,7 +251,10 @@
       <div class="blog__separator"></div>
 
       <article class="blog__card">
-        <img class="blog__card-image" src="assets/images/blog/rocking-radio.png" alt="Blog image 3" />
+        <picture class="blog__card-picture">
+          <source type="image/webp" srcset="assets/images/blog/rocking-radio-320.webp 320w, assets/images/blog/rocking-radio-464.webp 464w" sizes="(max-width: 700px) 100vw, 40vw" />
+          <img class="blog__card-image" src="assets/images/blog/rocking-radio.png" alt="Blog image 3" />
+        </picture>
 
         <div class="blog__card-content">
           <time class="blog__card-date" datetime="2026-11-01">01.11.2026</time>
@@ -222,7 +264,9 @@
           <div class="blog__card-body">
             <p class="blog__card-description">15 электрогенераторов, километры проводов и пару тонн света. Все это для того, чтобы организовать лучшую вечеринку года для ребят из Новосибирска.</p>
             <a class="blog__card-btn" href="#" aria-label="Читать статью">
-              <img class="blog__card-btn-icon" src="assets/images/ui/arrow.svg" alt="" />
+              <svg class="blog__card-btn-icon" aria-hidden="true">
+                <use href="assets/icons/symbols.svg#arrow" />
+              </svg>
             </a>
           </div>
         </div>
@@ -329,12 +373,11 @@
     </div>
 
   </footer>
-
-  <section class="event-popup" id="event-popup" aria-labelledby="event-popup-title" hidden>
+  <dialog class="event-popup" id="event-popup" aria-labelledby="event-popup-title">
     <div class="event-popup__backdrop" data-popup-close></div>
-    <div class="event-popup__dialog" role="dialog" aria-modal="true" aria-labelledby="event-popup-title">
+    <div class="event-popup__dialog">
       <div class="event-popup__topline">
-        <h2 class="event-popup__title" id="event-popup-title">
+        <h2 class="event-popup__title" id="event-popup-title" tabindex="-1">
           Заполните форму
           <br />и мы подберем площадку
         </h2>
@@ -378,7 +421,10 @@
           <fieldset class="event-popup__group event-popup__date-group">
             <legend class="event-popup__legend">Дата проведения:</legend>
             <div class="event-popup__date-control">
-              <input class="event-popup__date-input" type="text" name="date" inputmode="numeric" placeholder="ДД.ММ.ГГ" pattern="[0-9]{2}\.[0-9]{2}\.[0-9]{2}" aria-label="Дата проведения, день месяц год" autocomplete="off" required />
+              <input name="day" aria-label="День" placeholder="ДД" inputmode="numeric" pattern="0?[1-9]|[12][0-9]|3[01]" maxlength="2" required />
+              <input name="month" aria-label="Месяц" placeholder="ММ" inputmode="numeric" pattern="0?[1-9]|1[0-2]" maxlength="2" required />
+              <input name="year" aria-label="Год" placeholder="ГГГГ" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" required />
+              <input name="date" type="hidden" />
               <button class="event-popup__calendar-toggle" type="button" aria-label="Открыть календарь" aria-expanded="false">▦</button>
             </div>
             <div class="event-popup__calendar" aria-label="Выберите дату" hidden>
@@ -439,63 +485,10 @@
         </div>
       </form>
     </div>
-  </section>
+  </dialog>
 
-  <script>
-      (() => {
-        const popup = document.querySelector('#event-popup');
-        document.querySelectorAll('[data-popup-open]').forEach((button) => button.addEventListener('click', () => {
-          popup.hidden = false;
-          popup.querySelector('input[name="name"]').focus();
-        }));
-        popup.querySelectorAll('[data-popup-close]').forEach((button) => button.addEventListener('click', () => { popup.hidden = true; }));
-
-        const dateInput = popup.querySelector('.event-popup__date-input');
-        const calendar = popup.querySelector('.event-popup__calendar');
-        const calendarToggle = popup.querySelector('.event-popup__calendar-toggle');
-        const monthLabel = popup.querySelector('.event-popup__calendar-month');
-        const daysContainer = popup.querySelector('[data-calendar-days]');
-        const monthNames = new Intl.DateTimeFormat('ru-RU', { month: 'long', year: 'numeric' });
-        let displayedMonth = new Date();
-        displayedMonth.setDate(1);
-
-        const renderCalendar = () => {
-          monthLabel.textContent = monthNames.format(displayedMonth);
-          daysContainer.replaceChildren();
-          const year = displayedMonth.getFullYear();
-          const month = displayedMonth.getMonth();
-          const offset = (new Date(year, month, 1).getDay() + 6) % 7;
-          const dayCount = new Date(year, month + 1, 0).getDate();
-          for (let index = 0; index < offset; index += 1) daysContainer.append(document.createElement('span'));
-          for (let day = 1; day <= dayCount; day += 1) {
-            const button = document.createElement('button');
-            button.type = 'button';
-            button.textContent = day;
-            button.addEventListener('click', () => {
-              dateInput.value = `${String(day).padStart(2, '0')}.${String(month + 1).padStart(2, '0')}.${String(year).slice(-2)}`;
-              calendar.hidden = true;
-              calendarToggle.setAttribute('aria-expanded', 'false');
-              dateInput.focus();
-            });
-            daysContainer.append(button);
-          }
-        };
-        renderCalendar();
-        calendarToggle.addEventListener('click', () => {
-          calendar.hidden = !calendar.hidden;
-          calendarToggle.setAttribute('aria-expanded', String(!calendar.hidden));
-        });
-        popup.querySelector('.event-popup__calendar-prev').addEventListener('click', () => {
-          displayedMonth = new Date(displayedMonth.getFullYear(), displayedMonth.getMonth() - 1, 1);
-          renderCalendar();
-        });
-        popup.querySelector('.event-popup__calendar-next').addEventListener('click', () => {
-          displayedMonth = new Date(displayedMonth.getFullYear(), displayedMonth.getMonth() + 1, 1);
-          renderCalendar();
-        });
-        popup.querySelector('form').addEventListener('submit', (event) => event.preventDefault());
-      })();
-    </script>
+  <script src="scripts/events-carousel.js"></script>
+  <script src="scripts/event-popup.js"></script>
 </body>
 
 </html>

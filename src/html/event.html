@@ -30,11 +30,14 @@
             <h4>Кафе «Птичка»</h4>
           </div>
 
-          <img
-            class="event__image"
-            src="assets/images/listing/Sade.png"
-            alt="Портрет Sade"
-          />
+          <picture class="event__picture">
+            <source
+              type="image/webp"
+              srcset="assets/images/listing/Sade-280.webp 280w, assets/images/listing/Sade-406.webp 406w"
+              sizes="(max-width: 600px) 80vw, (max-width: 768px) 250px, 500px"
+            />
+            <img class="event__image" src="assets/images/listing/Sade.png" alt="Портрет Sade" />
+          </picture>
 
           <div class="event__info-item">
             <h3>20:00 начало</h3>
@@ -100,11 +103,6 @@
                 <label class="event__booking-form-item"><input type="checkbox" name="tables[]" value="10" /><span>10 стол</span></label>
                 <label class="event__booking-form-item"><input type="checkbox" name="tables[]" value="11" /><span>11 стол</span></label>
               </form>
-              <div class="event__booking-legend" aria-label="Легенда мест">
-                <span><i class="event__legend-swatch event__legend-swatch--premium"></i>Премиум стол</span>
-                <span><i class="event__legend-swatch event__legend-swatch--available"></i>Доступен</span>
-                <span><i class="event__legend-swatch event__legend-swatch--booked"></i>Забронирован</span>
-              </div>
             </div>
 
             <div class="event__booking-summary">
@@ -134,66 +132,68 @@
 
           <div class="event__restaurant-map">
             <h3>Сцена</h3>
-            <img
-              class="event__restaurant-map-table event__restaurant-map-table--10"
-              src="assets/images/restaurant-map/10.png"
-              alt="Стол 10"
-            />
-            <img
-              class="event__restaurant-map-table event__restaurant-map-table--9"
-              src="assets/images/restaurant-map/9.png"
-              alt="Стол 9"
-            />
-            <img
-              class="event__restaurant-map-stage"
-              src="assets/images/restaurant-map/dance-floor.png"
-              alt="Танцпол"
-            />
-            <img
-              class="event__restaurant-map-table event__restaurant-map-table--1"
-              src="assets/images/restaurant-map/1.png"
-              alt="Стол 1"
-            />
-            <img
-              class="event__restaurant-map-table event__restaurant-map-table--2"
-              src="assets/images/restaurant-map/2.png"
-              alt="Стол 2"
-            />
-            <img
-              class="event__restaurant-map-table event__restaurant-map-table--11"
-              src="assets/images/restaurant-map/11.png"
-              alt="Стол 11"
-            />
-            <img
-              class="event__restaurant-map-table event__restaurant-map-table--8"
-              src="assets/images/restaurant-map/8.png"
-              alt="Стол 8"
-            />
-            <img
-              class="event__restaurant-map-table event__restaurant-map-table--7"
-              src="assets/images/restaurant-map/7.png"
-              alt="Стол 7"
-            />
-            <img
-              class="event__restaurant-map-table event__restaurant-map-table--4"
-              src="assets/images/restaurant-map/4.png"
-              alt="Стол 4"
-            />
-            <img
-              class="event__restaurant-map-table event__restaurant-map-table--3"
-              src="assets/images/restaurant-map/3.png"
-              alt="Стол 3"
-            />
-            <img
-              class="event__restaurant-map-table event__restaurant-map-table--6"
-              src="assets/images/restaurant-map/6.png"
-              alt="Стол 6"
-            />
-            <img
-              class="event__restaurant-map-table event__restaurant-map-table--5"
-              src="assets/images/restaurant-map/5.png"
-              alt="Стол 5"
-            />
+            <div class="event__floor-plan">
+              <img
+                class="event__restaurant-map-table event__restaurant-map-table--10"
+                src="assets/images/restaurant-map/10.png"
+                alt="Стол 10"
+              />
+              <img
+                class="event__restaurant-map-table event__restaurant-map-table--9"
+                src="assets/images/restaurant-map/9.png"
+                alt="Стол 9"
+              />
+              <img
+                class="event__restaurant-map-stage"
+                src="assets/images/restaurant-map/dance-floor.png"
+                alt="Танцпол"
+              />
+              <img
+                class="event__restaurant-map-table event__restaurant-map-table--1"
+                src="assets/images/restaurant-map/1.png"
+                alt="Стол 1"
+              />
+              <img
+                class="event__restaurant-map-table event__restaurant-map-table--2"
+                src="assets/images/restaurant-map/2.png"
+                alt="Стол 2"
+              />
+              <img
+                class="event__restaurant-map-table event__restaurant-map-table--11"
+                src="assets/images/restaurant-map/11.png"
+                alt="Стол 11"
+              />
+              <img
+                class="event__restaurant-map-table event__restaurant-map-table--8"
+                src="assets/images/restaurant-map/8.png"
+                alt="Стол 8"
+              />
+              <img
+                class="event__restaurant-map-table event__restaurant-map-table--7"
+                src="assets/images/restaurant-map/7.png"
+                alt="Стол 7"
+              />
+              <img
+                class="event__restaurant-map-table event__restaurant-map-table--4"
+                src="assets/images/restaurant-map/4.png"
+                alt="Стол 4"
+              />
+              <img
+                class="event__restaurant-map-table event__restaurant-map-table--3"
+                src="assets/images/restaurant-map/3.png"
+                alt="Стол 3"
+              />
+              <img
+                class="event__restaurant-map-table event__restaurant-map-table--6"
+                src="assets/images/restaurant-map/6.png"
+                alt="Стол 6"
+              />
+              <img
+                class="event__restaurant-map-table event__restaurant-map-table--5"
+                src="assets/images/restaurant-map/5.png"
+                alt="Стол 5"
+              />
+            </div>
           </div>
 
           <div class="event__booking-info">
