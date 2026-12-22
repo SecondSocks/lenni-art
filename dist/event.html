@@ -21,41 +21,20 @@
       <span>Войти</span>
     </button>
 
-    <input class="header__menu-toggle" id="header-menu-toggle" type="checkbox" aria-label="Открыть меню" />
-    <label class="header__burger" for="header-menu-toggle" aria-label="Открыть или закрыть меню">
+    <button class="header__burger" type="button" aria-controls="header-nav" aria-expanded="false" aria-label="Открыть меню">
       <span></span>
       <span></span>
       <span></span>
-    </label>
+    </button>
 
-    <nav class="header__nav">
+    <nav class="header__nav" id="header-nav" aria-label="Главное меню">
       <a class="header__link" href="events.html#events">Мероприятия</a>
       <a class="header__link" href="index.html#blog">Блог</a>
       <a class="header__link" href="index.html#about">О нас</a>
       <a class="header__link" href="index.html#contacts">Контакты</a>
     </nav>
   </header>
-  <script>
-  (() => {
-    const header = document.currentScript.previousElementSibling;
-    const toggle = header.querySelector('.header__menu-toggle');
-    const nav = header.querySelector('.header__nav');
-    toggle.addEventListener('change', () => {
-      document.body.classList.toggle('menu-open', toggle.checked);
-      toggle.setAttribute('aria-label', toggle.checked ? 'Закрыть меню' : 'Открыть меню');
-    });
-    nav.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => {
-      toggle.checked = false;
-      toggle.dispatchEvent(new Event('change'));
-    }));
-    document.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape' && toggle.checked) {
-        toggle.checked = false;
-        toggle.dispatchEvent(new Event('change'));
-      }
-    });
-  })();
-</script>
+  <script src="scripts/page-header.js" defer></script>
 
 
   <div class="breadcrumbs">

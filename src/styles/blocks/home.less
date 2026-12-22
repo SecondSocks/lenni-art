@@ -104,37 +104,36 @@ body {
   clip-path: polygon(0 0, 40% 2%, 100% 0, 100% 100%, 70% 98%, 0 100%);
 }
 .events__track {
-  --per-page: 3;
-  --gap: 4.35%;
-  position: relative;
-  display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: calc((100% - 2 * var(--gap)) / 3);
-  gap: var(--gap);
-  overflow-x: auto;
-  overscroll-behavior-x: contain;
-  scroll-snap-type: x mandatory;
-  scrollbar-width: none;
-
-  &::-webkit-scrollbar { display: none; }
-  .card { scroll-snap-align: start; }
+  .swiper-slide { height: auto; }
   .card__img { aspect-ratio: 406 / 434; }
+
+  &:not(.swiper-initialized) {
+    overflow-x: auto;
+    .swiper-wrapper { gap: 20px; }
+    .swiper-slide { width: min(406px, 100%); }
+  }
 }
 .events__pagination { margin-top: 56px; gap: clamp(12px, 4vw, 64px); }
+.events__pagination[hidden] { display: none; }
 .events__pagination-btn:disabled { opacity: .25; cursor: default; }
+.events__pagination-pages.swiper-pagination-horizontal { width: auto; }
 .events__pagination-pages {
+  --swiper-pagination-bullet-horizontal-gap: 0px;
   display: flex;
-  button {
+  .swiper-pagination-bullet {
     display: grid;
     place-items: center;
     width: 22px;
     height: 32px;
     padding: 0;
     border: 0;
+    margin: 0;
+    border-radius: 0;
     background: transparent;
+    opacity: 1;
     cursor: pointer;
     &::before { content: ""; width: 16px; height: 3px; background: @gray-dark; }
-    &[aria-current="true"]::before { background: @black; }
+    &.swiper-pagination-bullet-active::before { background: @black; }
   }
 }
 .events__all { display: block; width: fit-content; margin-left: auto; text-decoration: none; }
@@ -162,7 +161,6 @@ body {
   .about__places-text { grid-column: 1; grid-row: 5; margin: 32px 0 0 16%; }
   .about__example { grid-template-columns: 1fr 37%; gap: 56px 10%; align-items: center; }
   .about__example-image { grid-column: 1 / -1; grid-row: auto; }
-  .events__track { --per-page: 2; --gap: 30px; grid-auto-columns: 40%; }
   .contacts__wrapper { grid-template-columns: minmax(0, 1fr); gap: 56px; }
   .contacts__map { grid-row: 1; }
   .contacts__cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
@@ -182,7 +180,6 @@ body {
   .about__places-title { margin-top: 56px; }
   .about__project-image--second { order: 1; align-self: end; width: 58%; margin: 0; }
   .about__example { margin: 48px 0 80px; gap: 32px; }
-  .events__track { --per-page: 1; grid-auto-columns: 100%; }
   .events__pagination { gap: 8px; margin-top: 32px; }
   .contacts__cards { gap: 8px; }
   .contacts__card-icon { width: 48px; }

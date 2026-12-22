@@ -8,7 +8,7 @@
       <button class="event-popup__close" type="button" aria-label="Закрыть форму" data-popup-close>×</button>
     </div>
 
-    <form class="event-popup__form">
+    <form class="event-popup__form" method="dialog">
       <div class="event-popup__column">
         <fieldset class="event-popup__group">
           <legend class="event-popup__legend">Формат мероприятия:</legend>
@@ -37,12 +37,12 @@
             <input name="month" aria-label="Месяц" placeholder="ММ" inputmode="numeric" pattern="0?[1-9]|1[0-2]" maxlength="2" required />
             <input name="year" aria-label="Год" placeholder="ГГГГ" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" required />
             <input name="date" type="hidden" />
-            <button class="event-popup__calendar-toggle" type="button" aria-label="Открыть календарь" aria-expanded="false">▦</button>
+            <button class="event-popup__calendar-toggle" type="button" aria-label="Открыть календарь" aria-expanded="false" aria-controls="event-calendar">▦</button>
           </div>
-          <div class="event-popup__calendar" aria-label="Выберите дату" hidden>
+          <div class="event-popup__calendar" id="event-calendar" role="group" aria-label="Выберите дату" hidden>
             <div class="event-popup__calendar-head">
               <button type="button" class="event-popup__calendar-prev" aria-label="Предыдущий месяц">‹</button>
-              <span class="event-popup__calendar-month"></span>
+              <span class="event-popup__calendar-month" aria-live="polite"></span>
               <button type="button" class="event-popup__calendar-next" aria-label="Следующий месяц">›</button>
             </div>
             <div class="event-popup__calendar-grid event-popup__calendar-grid--week">
@@ -81,14 +81,15 @@
       </label>
 
       <label class="event-popup__agreement">
-        <input type="checkbox" name="agreement" required checked />
+        <input type="checkbox" name="agreement" required />
         <span>Я соглашаюсь с пользовательским соглашением и с политикой использования персональных данных</span>
       </label>
 
       <div class="event-popup__actions">
-        <button class="event-popup__submit" type="submit">Отправить</button>
+        <button class="event-popup__submit" type="submit">Подготовить письмо</button>
         <button class="event-popup__close-link" type="button" data-popup-close>Закрыть</button>
       </div>
+      <p class="event-popup__status" role="status" hidden></p>
     </form>
   </div>
 </dialog>

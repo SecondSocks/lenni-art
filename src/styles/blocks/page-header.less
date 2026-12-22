@@ -45,7 +45,6 @@
   }
 
   &__account-icon,
-  &__menu-toggle,
   &__burger {
     display: none;
   }
@@ -88,7 +87,12 @@
   }
 }
 
-@media (max-width: @tablet-width) {
+@media (max-width: 1024px) {
+  body.menu-open .header {
+    position: sticky;
+    top: 0;
+  }
+
   .header {
     height: 111px;
     min-height: 111px;
@@ -115,10 +119,12 @@
       width: 100vw;
       height: auto;
       flex-direction: column;
+      flex-wrap: nowrap;
       align-items: flex-start;
       justify-content: flex-start;
       gap: 28px;
       padding: 100px 30px;
+      overflow-y: auto;
       background: #e5e5e5;
       font-size: clamp(22px, 4vw, 34px);
       order: 5;
@@ -148,17 +154,6 @@
       stroke-width: 1.6;
     }
 
-    &__menu-toggle {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      padding: 0;
-      overflow: hidden;
-      clip: rect(0, 0, 0, 0);
-      white-space: nowrap;
-      clip-path: inset(50%);
-    }
-
     &__burger {
       position: relative;
       z-index: 1002;
@@ -167,6 +162,9 @@
       height: 34px;
       flex: 0 0 34px;
       margin-left: 52px;
+      padding: 0;
+      border: 0;
+      background: transparent;
       flex-direction: column;
       justify-content: center;
       order: 3;
@@ -184,24 +182,24 @@
       }
     }
 
-    &__menu-toggle:focus-visible + .header__burger {
+    &__burger:focus-visible {
       outline: 2px solid @red;
       outline-offset: 4px;
     }
 
-    &__menu-toggle:checked ~ .header__nav {
+    &__burger[aria-expanded="true"] ~ .header__nav {
       display: flex;
     }
 
-    &__menu-toggle:checked + .header__burger span:first-child {
+    &__burger[aria-expanded="true"] span:first-child {
       transform: translateY(8px) rotate(45deg);
     }
 
-    &__menu-toggle:checked + .header__burger span:nth-child(2) {
+    &__burger[aria-expanded="true"] span:nth-child(2) {
       opacity: 0;
     }
 
-    &__menu-toggle:checked + .header__burger span:last-child {
+    &__burger[aria-expanded="true"] span:last-child {
       transform: translateY(-8px) rotate(-45deg);
     }
   }
@@ -223,6 +221,14 @@
       flex-basis: 28px;
       margin-left: 20px;
       gap: 5px;
+
+      &[aria-expanded="true"] span:first-child {
+        transform: translateY(7px) rotate(45deg);
+      }
+
+      &[aria-expanded="true"] span:last-child {
+        transform: translateY(-7px) rotate(-45deg);
+      }
     }
 
     &__nav {

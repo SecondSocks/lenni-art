@@ -86,7 +86,15 @@
   gap: 48px;
 }
 .contacts__cards { flex-direction: column; gap: 24px; }
-.contacts__map { display: block; width: 100%; aspect-ratio: 751 / 492; object-fit: cover; }
+.contacts__map {
+  width: 100%;
+  min-height: 240px;
+  aspect-ratio: 751 / 492;
+  isolation: isolate;
+  background: #e5e5e5 url("../assets/images/contacts/Map.png") center / cover no-repeat;
+
+  &--loaded { background-image: none; }
+}
 .contacts__title {
   display: block;
   width: min(40%, 540px);

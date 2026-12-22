@@ -21,41 +21,20 @@
       <span>Войти</span>
     </button>
 
-    <input class="header__menu-toggle" id="header-menu-toggle" type="checkbox" aria-label="Открыть меню" />
-    <label class="header__burger" for="header-menu-toggle" aria-label="Открыть или закрыть меню">
+    <button class="header__burger" type="button" aria-controls="header-nav" aria-expanded="false" aria-label="Открыть меню">
       <span></span>
       <span></span>
       <span></span>
-    </label>
+    </button>
 
-    <nav class="header__nav">
+    <nav class="header__nav" id="header-nav" aria-label="Главное меню">
       <a class="header__link" href="#events">Мероприятия</a>
       <a class="header__link" href="index.html#blog">Блог</a>
       <a class="header__link" href="index.html#about">О нас</a>
       <a class="header__link" href="index.html#contacts">Контакты</a>
     </nav>
   </header>
-  <script>
-  (() => {
-    const header = document.currentScript.previousElementSibling;
-    const toggle = header.querySelector('.header__menu-toggle');
-    const nav = header.querySelector('.header__nav');
-    toggle.addEventListener('change', () => {
-      document.body.classList.toggle('menu-open', toggle.checked);
-      toggle.setAttribute('aria-label', toggle.checked ? 'Закрыть меню' : 'Открыть меню');
-    });
-    nav.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => {
-      toggle.checked = false;
-      toggle.dispatchEvent(new Event('change'));
-    }));
-    document.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape' && toggle.checked) {
-        toggle.checked = false;
-        toggle.dispatchEvent(new Event('change'));
-      }
-    });
-  })();
-</script>
+  <script src="scripts/page-header.js" defer></script>
 
 
   <div class="breadcrumbs">
@@ -255,7 +234,7 @@
       <div class="additional__cta">
         <h3>Я хочу:</h3>
         <span class="additional__cta-btns">
-          <button class="btn btn--primary" data-popup-open>Провести мероприятие</button>
+          <button class="btn btn--primary" type="button" aria-haspopup="dialog" aria-controls="event-popup" data-popup-open>Провести мероприятие</button>
           <button class="btn btn--outline">Стать арендатором</button>
         </span>
       </div>
@@ -353,7 +332,7 @@
         <button class="event-popup__close" type="button" aria-label="Закрыть форму" data-popup-close>×</button>
       </div>
 
-      <form class="event-popup__form">
+      <form class="event-popup__form" method="dialog">
         <div class="event-popup__column">
           <fieldset class="event-popup__group">
             <legend class="event-popup__legend">Формат мероприятия:</legend>
@@ -394,12 +373,12 @@
               <input name="month" aria-label="Месяц" placeholder="ММ" inputmode="numeric" pattern="0?[1-9]|1[0-2]" maxlength="2" required />
               <input name="year" aria-label="Год" placeholder="ГГГГ" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" required />
               <input name="date" type="hidden" />
-              <button class="event-popup__calendar-toggle" type="button" aria-label="Открыть календарь" aria-expanded="false">▦</button>
+              <button class="event-popup__calendar-toggle" type="button" aria-label="Открыть календарь" aria-expanded="false" aria-controls="event-calendar">▦</button>
             </div>
-            <div class="event-popup__calendar" aria-label="Выберите дату" hidden>
+            <div class="event-popup__calendar" id="event-calendar" role="group" aria-label="Выберите дату" hidden>
               <div class="event-popup__calendar-head">
                 <button type="button" class="event-popup__calendar-prev" aria-label="Предыдущий месяц">‹</button>
-                <span class="event-popup__calendar-month"></span>
+                <span class="event-popup__calendar-month" aria-live="polite"></span>
                 <button type="button" class="event-popup__calendar-next" aria-label="Следующий месяц">›</button>
               </div>
               <div class="event-popup__calendar-grid event-popup__calendar-grid--week">
@@ -444,14 +423,15 @@
         </label>
 
         <label class="event-popup__agreement">
-          <input type="checkbox" name="agreement" required checked />
+          <input type="checkbox" name="agreement" required />
           <span>Я соглашаюсь с пользовательским соглашением и с политикой использования персональных данных</span>
         </label>
 
         <div class="event-popup__actions">
-          <button class="event-popup__submit" type="submit">Отправить</button>
+          <button class="event-popup__submit" type="submit">Подготовить письмо</button>
           <button class="event-popup__close-link" type="button" data-popup-close>Закрыть</button>
         </div>
+        <p class="event-popup__status" role="status" hidden></p>
       </form>
     </div>
   </dialog>

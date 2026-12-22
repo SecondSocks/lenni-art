@@ -116,6 +116,21 @@ function jsCopy() {
     .pipe(gulp.dest("dist/scripts"));
 }
 
+function copyInteractiveLibraries() {
+  return gulp
+    .src([
+      "node_modules/swiper/swiper-bundle.min.{css,js}",
+      "node_modules/leaflet/dist/{leaflet.css,leaflet.js,images/*.png}",
+    ], { encoding: false })
+    .pipe(gulp.dest("dist/vendor"));
+}
+
+function copyInteractiveLicenses() {
+  return gulp
+    .src("node_modules/{swiper,leaflet}/LICENSE", { base: "node_modules" })
+    .pipe(gulp.dest("dist/vendor/licenses"));
+}
+
 function copy() {
   return gulp
     .src(resources.static, {
@@ -158,6 +173,7 @@ const build = gulp.series(
   style,
   js,
   jsCopy,
+  gulp.parallel(copyInteractiveLibraries, copyInteractiveLicenses),
   images,
   svgSprite,
 );
@@ -193,6 +209,8 @@ export {
   style,
   js,
   jsCopy,
+  copyInteractiveLibraries,
+  copyInteractiveLicenses,
   images,
   svgSprite,
   build,

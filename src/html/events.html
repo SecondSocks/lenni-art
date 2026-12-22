@@ -24,6 +24,7 @@
 
         <div class="events__cards">
           @@include('blocks/event-cards.html', {
+            "cardClass": "",
             "cardSizes": "(max-width: 600px) calc(100vw - 40px), (max-width: 768px) calc(50vw - 45px), (max-width: 900px) calc(50vw - 55px), min(406px, calc((100vw - 80px - clamp(60px, 6vw, 116px)) / 3))"
           })
         </div>
@@ -73,7 +74,7 @@
 				<div class="additional__cta">
 					<h3>Я хочу:</h3>
 					<span class="additional__cta-btns">
-          <button class="btn btn--primary" data-popup-open>Провести мероприятие</button>
+          <button class="btn btn--primary" type="button" aria-haspopup="dialog" aria-controls="event-popup" data-popup-open>Провести мероприятие</button>
 						<button class="btn btn--outline">Стать арендатором</button>
 					</span>
 				</div>

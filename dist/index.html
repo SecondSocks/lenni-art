@@ -5,6 +5,8 @@
   <title>LENNI</title>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="vendor/swiper-bundle.min.css" />
+  <link rel="stylesheet" href="vendor/leaflet.css" />
   <link rel="stylesheet" href="styles/style.css" />
 </head>
 
@@ -21,41 +23,20 @@
       <span>Войти</span>
     </button>
 
-    <input class="header__menu-toggle" id="header-menu-toggle" type="checkbox" aria-label="Открыть меню" />
-    <label class="header__burger" for="header-menu-toggle" aria-label="Открыть или закрыть меню">
+    <button class="header__burger" type="button" aria-controls="header-nav" aria-expanded="false" aria-label="Открыть меню">
       <span></span>
       <span></span>
       <span></span>
-    </label>
+    </button>
 
-    <nav class="header__nav">
+    <nav class="header__nav" id="header-nav" aria-label="Главное меню">
       <a class="header__link" href="events.html#events">Мероприятия</a>
       <a class="header__link" href="#blog">Блог</a>
       <a class="header__link" href="#about">О нас</a>
       <a class="header__link" href="#contacts">Контакты</a>
     </nav>
   </header>
-  <script>
-  (() => {
-    const header = document.currentScript.previousElementSibling;
-    const toggle = header.querySelector('.header__menu-toggle');
-    const nav = header.querySelector('.header__nav');
-    toggle.addEventListener('change', () => {
-      document.body.classList.toggle('menu-open', toggle.checked);
-      toggle.setAttribute('aria-label', toggle.checked ? 'Закрыть меню' : 'Открыть меню');
-    });
-    nav.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => {
-      toggle.checked = false;
-      toggle.dispatchEvent(new Event('change'));
-    }));
-    document.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape' && toggle.checked) {
-        toggle.checked = false;
-        toggle.dispatchEvent(new Event('change'));
-      }
-    });
-  })();
-</script>
+  <script src="scripts/page-header.js" defer></script>
 
 
   <main>
@@ -68,7 +49,7 @@
 
       <h3 class="hero__subtitle">Я хочу</h3>
       <span class="hero__actions">
-        <button class="hero__btn btn btn--primary" data-popup-open>
+        <button class="hero__btn btn btn--primary" type="button" aria-haspopup="dialog" aria-controls="event-popup" data-popup-open>
           Провести мероприятие
         </button>
         <button class="hero__btn btn btn--outline">Стать арендатором</button>
@@ -118,78 +99,80 @@
     <div class="events" id="events">
       <span class="events__title">Мероприятия</span>
 
-      <div class="events__track" id="events-track" tabindex="0" role="region" aria-label="Карусель мероприятий">
-        <article class="card">
-          <picture class="card__picture">
-            <source type="image/webp" srcset="assets/images/listing/Nirvana-280.webp 280w, assets/images/listing/Nirvana-406.webp 406w" sizes="(max-width: 600px) calc(100vw - 40px), (max-width: 768px) calc(40vw - 24px), (max-width: 1340px) min(386px, calc(30.44vw - 18px)), min(406px, calc(30.44vw - 24px))" />
-            <img class="card__img" width="406" height="434" src="assets/images/listing/Nirvana.png" alt="Мероприятие 1" />
-          </picture>
-          <a class="card__title" href="#">Собираемся и слушаем альбом Nirvana. Nirvana</a>
-          <p class="card__description">Это третий альбом группы, выпущенный после смерти Курта Кобейна и первый, содержащий студийный материал.</p>
-          <span class="card__date">07.12.2026 | начало 18.00</span>
-        </article>
+      <div class="events__track swiper" role="region" aria-label="Карусель мероприятий">
+        <div class="swiper-wrapper">
+          <article class="card swiper-slide">
+            <picture class="card__picture">
+              <source type="image/webp" srcset="assets/images/listing/Nirvana-280.webp 280w, assets/images/listing/Nirvana-406.webp 406w" sizes="(max-width: 600px) calc(100vw - 40px), (max-width: 768px) calc(50vw - 45px), (max-width: 1340px) min(386px, calc(30.44vw - 18px)), min(406px, calc(30.44vw - 24px))" />
+              <img class="card__img" width="406" height="434" src="assets/images/listing/Nirvana.png" alt="Мероприятие 1" />
+            </picture>
+            <a class="card__title" href="#">Собираемся и слушаем альбом Nirvana. Nirvana</a>
+            <p class="card__description">Это третий альбом группы, выпущенный после смерти Курта Кобейна и первый, содержащий студийный материал.</p>
+            <span class="card__date">07.12.2026 | начало 18.00</span>
+          </article>
 
-        <article class="card">
-          <picture class="card__picture">
-            <source type="image/webp" srcset="assets/images/listing/HowStuffWorks-280.webp 280w, assets/images/listing/HowStuffWorks-406.webp 406w" sizes="(max-width: 600px) calc(100vw - 40px), (max-width: 768px) calc(40vw - 24px), (max-width: 1340px) min(386px, calc(30.44vw - 18px)), min(406px, calc(30.44vw - 24px))" />
-            <img class="card__img" width="406" height="434" src="assets/images/listing/HowStuffWorks.png" alt="Мероприятие 2" />
-          </picture>
-          <a class="card__title" href="#">Есть тема, нужно обсудить с HowStuffWorks</a>
-          <p class="card__description">Один из самых популярных подкастов в мире. В нём авторы объясняют, как устроены разные вещи.</p>
-          <span class="card__date">14.12.2026 | начало 18.30</span>
-        </article>
+          <article class="card swiper-slide">
+            <picture class="card__picture">
+              <source type="image/webp" srcset="assets/images/listing/HowStuffWorks-280.webp 280w, assets/images/listing/HowStuffWorks-406.webp 406w" sizes="(max-width: 600px) calc(100vw - 40px), (max-width: 768px) calc(50vw - 45px), (max-width: 1340px) min(386px, calc(30.44vw - 18px)), min(406px, calc(30.44vw - 24px))" />
+              <img class="card__img" width="406" height="434" src="assets/images/listing/HowStuffWorks.png" alt="Мероприятие 2" />
+            </picture>
+            <a class="card__title" href="#">Есть тема, нужно обсудить с HowStuffWorks</a>
+            <p class="card__description">Один из самых популярных подкастов в мире. В нём авторы объясняют, как устроены разные вещи.</p>
+            <span class="card__date">14.12.2026 | начало 18.30</span>
+          </article>
 
-        <article class="card">
-          <picture class="card__picture">
-            <source type="image/webp" srcset="assets/images/listing/Sade-280.webp 280w, assets/images/listing/Sade-406.webp 406w" sizes="(max-width: 600px) calc(100vw - 40px), (max-width: 768px) calc(40vw - 24px), (max-width: 1340px) min(386px, calc(30.44vw - 18px)), min(406px, calc(30.44vw - 24px))" />
-            <img class="card__img" width="406" height="434" src="assets/images/listing/Sade.png" alt="Мероприятие 3" />
-          </picture>
-          <a class="card__title" href="event.html">Вечер | The Best of Sade</a>
-          <p class="card__description">Музыка группы имеет эклектичный характер, сочетая в себе элементы музыки соул, джаза, ритм-блюза и фанка.</p>
-          <span class="card__date">16.12.2026 | начало 20.00</span>
-        </article>
+          <article class="card swiper-slide">
+            <picture class="card__picture">
+              <source type="image/webp" srcset="assets/images/listing/Sade-280.webp 280w, assets/images/listing/Sade-406.webp 406w" sizes="(max-width: 600px) calc(100vw - 40px), (max-width: 768px) calc(50vw - 45px), (max-width: 1340px) min(386px, calc(30.44vw - 18px)), min(406px, calc(30.44vw - 24px))" />
+              <img class="card__img" width="406" height="434" src="assets/images/listing/Sade.png" alt="Мероприятие 3" />
+            </picture>
+            <a class="card__title" href="event.html">Вечер | The Best of Sade</a>
+            <p class="card__description">Музыка группы имеет эклектичный характер, сочетая в себе элементы музыки соул, джаза, ритм-блюза и фанка.</p>
+            <span class="card__date">16.12.2026 | начало 20.00</span>
+          </article>
 
-        <article class="card">
-          <picture class="card__picture">
-            <source type="image/webp" srcset="assets/images/listing/Malevich-280.webp 280w, assets/images/listing/Malevich-406.webp 406w" sizes="(max-width: 600px) calc(100vw - 40px), (max-width: 768px) calc(40vw - 24px), (max-width: 1340px) min(386px, calc(30.44vw - 18px)), min(406px, calc(30.44vw - 24px))" />
-            <img class="card__img" width="406" height="434" src="assets/images/listing/Malevich.png" alt="Мероприятие 4" />
-          </picture>
-          <a class="card__title" href="#">Выставка Малевича в Томске</a>
-          <p class="card__description">Это будет самая полная выставка с 1988 года, того времени, когда впервые заговорили о Малевиче. Экспозиция займёт два этажа павильона.</p>
-          <span class="card__date">23.12.2026 | начало 20.00</span>
-        </article>
+          <article class="card swiper-slide">
+            <picture class="card__picture">
+              <source type="image/webp" srcset="assets/images/listing/Malevich-280.webp 280w, assets/images/listing/Malevich-406.webp 406w" sizes="(max-width: 600px) calc(100vw - 40px), (max-width: 768px) calc(50vw - 45px), (max-width: 1340px) min(386px, calc(30.44vw - 18px)), min(406px, calc(30.44vw - 24px))" />
+              <img class="card__img" width="406" height="434" src="assets/images/listing/Malevich.png" alt="Мероприятие 4" />
+            </picture>
+            <a class="card__title" href="#">Выставка Малевича в Томске</a>
+            <p class="card__description">Это будет самая полная выставка с 1988 года, того времени, когда впервые заговорили о Малевиче. Экспозиция займёт два этажа павильона.</p>
+            <span class="card__date">23.12.2026 | начало 20.00</span>
+          </article>
 
-        <article class="card">
-          <picture class="card__picture">
-            <source type="image/webp" srcset="assets/images/listing/Tatler-280.webp 280w, assets/images/listing/Tatler-406.webp 406w" sizes="(max-width: 600px) calc(100vw - 40px), (max-width: 768px) calc(40vw - 24px), (max-width: 1340px) min(386px, calc(30.44vw - 18px)), min(406px, calc(30.44vw - 24px))" />
-            <img class="card__img" width="406" height="434" src="assets/images/listing/Tatler.png" alt="Мероприятие 5" />
-          </picture>
-          <a class="card__title" href="#">Мастер — класс по студийной съемке от Tatler</a>
-          <p class="card__description">Фотографы издания расскажут, как им удается создавать потрясающие кадры и что может испортить весь процесс.</p>
-          <span class="card__date">25.12.2026 | начало 13.00</span>
-        </article>
+          <article class="card swiper-slide">
+            <picture class="card__picture">
+              <source type="image/webp" srcset="assets/images/listing/Tatler-280.webp 280w, assets/images/listing/Tatler-406.webp 406w" sizes="(max-width: 600px) calc(100vw - 40px), (max-width: 768px) calc(50vw - 45px), (max-width: 1340px) min(386px, calc(30.44vw - 18px)), min(406px, calc(30.44vw - 24px))" />
+              <img class="card__img" width="406" height="434" src="assets/images/listing/Tatler.png" alt="Мероприятие 5" />
+            </picture>
+            <a class="card__title" href="#">Мастер — класс по студийной съемке от Tatler</a>
+            <p class="card__description">Фотографы издания расскажут, как им удается создавать потрясающие кадры и что может испортить весь процесс.</p>
+            <span class="card__date">25.12.2026 | начало 13.00</span>
+          </article>
 
-        <article class="card">
-          <picture class="card__picture">
-            <source type="image/webp" srcset="assets/images/listing/TheHatters-280.webp 280w, assets/images/listing/TheHatters-406.webp 406w" sizes="(max-width: 600px) calc(100vw - 40px), (max-width: 768px) calc(40vw - 24px), (max-width: 1340px) min(386px, calc(30.44vw - 18px)), min(406px, calc(30.44vw - 24px))" />
-            <img class="card__img" width="406" height="434" src="assets/images/listing/TheHatters.png" alt="Мероприятие 6" />
-          </picture>
-          <a class="card__title" href="#">Повесилимся на славу на концерте The Hatters</a>
-          <p class="card__description">Российская джипси-фолк-рок группа, основанная в 2016 году в Санкт-Петербурге. В основной состав группы входят Юрий Музыченко</p>
-          <span class="card__date">27.12.2026 | начало 10.00</span>
-        </article>
+          <article class="card swiper-slide">
+            <picture class="card__picture">
+              <source type="image/webp" srcset="assets/images/listing/TheHatters-280.webp 280w, assets/images/listing/TheHatters-406.webp 406w" sizes="(max-width: 600px) calc(100vw - 40px), (max-width: 768px) calc(50vw - 45px), (max-width: 1340px) min(386px, calc(30.44vw - 18px)), min(406px, calc(30.44vw - 24px))" />
+              <img class="card__img" width="406" height="434" src="assets/images/listing/TheHatters.png" alt="Мероприятие 6" />
+            </picture>
+            <a class="card__title" href="#">Повесилимся на славу на концерте The Hatters</a>
+            <p class="card__description">Российская джипси-фолк-рок группа, основанная в 2016 году в Санкт-Петербурге. В основной состав группы входят Юрий Музыченко</p>
+            <span class="card__date">27.12.2026 | начало 10.00</span>
+          </article>
 
 
+        </div>
       </div>
 
-      <div class="events__pagination">
-        <button aria-label="Предыдущая страница" class="events__pagination-btn events__pagination-btn--previous">
+      <div class="events__pagination" hidden>
+        <button type="button" aria-label="Предыдущая страница" class="events__pagination-btn events__pagination-btn--previous">
           <svg class="events__pagination-btn-icon events__pagination-btn-icon--previous" aria-hidden="true">
             <use href="assets/icons/symbols.svg#arrow" />
           </svg>
         </button>
         <div class="events__pagination-pages" role="group" aria-label="Страницы карусели"></div>
-        <button aria-label="Следующая страница" class="events__pagination-btn events__pagination-btn--next">
+        <button type="button" aria-label="Следующая страница" class="events__pagination-btn events__pagination-btn--next">
           <svg class="events__pagination-btn-icon" aria-hidden="true">
             <use href="assets/icons/symbols.svg#arrow" />
           </svg>
@@ -308,7 +291,7 @@
             </div>
           </div>
         </div>
-        <img class="contacts__map" src="assets/images/contacts/Map.png" alt="Карта проезда к арт-пространству LENNI в Томске" />
+        <div id="contacts-map" class="contacts__map" role="region" aria-label="Карта проезда к арт-пространству LENNI в Томске"></div>
       </div>
     </div>
   </main>
@@ -385,7 +368,7 @@
         <button class="event-popup__close" type="button" aria-label="Закрыть форму" data-popup-close>×</button>
       </div>
 
-      <form class="event-popup__form">
+      <form class="event-popup__form" method="dialog">
         <div class="event-popup__column">
           <fieldset class="event-popup__group">
             <legend class="event-popup__legend">Формат мероприятия:</legend>
@@ -426,12 +409,12 @@
               <input name="month" aria-label="Месяц" placeholder="ММ" inputmode="numeric" pattern="0?[1-9]|1[0-2]" maxlength="2" required />
               <input name="year" aria-label="Год" placeholder="ГГГГ" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" required />
               <input name="date" type="hidden" />
-              <button class="event-popup__calendar-toggle" type="button" aria-label="Открыть календарь" aria-expanded="false">▦</button>
+              <button class="event-popup__calendar-toggle" type="button" aria-label="Открыть календарь" aria-expanded="false" aria-controls="event-calendar">▦</button>
             </div>
-            <div class="event-popup__calendar" aria-label="Выберите дату" hidden>
+            <div class="event-popup__calendar" id="event-calendar" role="group" aria-label="Выберите дату" hidden>
               <div class="event-popup__calendar-head">
                 <button type="button" class="event-popup__calendar-prev" aria-label="Предыдущий месяц">‹</button>
-                <span class="event-popup__calendar-month"></span>
+                <span class="event-popup__calendar-month" aria-live="polite"></span>
                 <button type="button" class="event-popup__calendar-next" aria-label="Следующий месяц">›</button>
               </div>
               <div class="event-popup__calendar-grid event-popup__calendar-grid--week">
@@ -476,20 +459,24 @@
         </label>
 
         <label class="event-popup__agreement">
-          <input type="checkbox" name="agreement" required checked />
+          <input type="checkbox" name="agreement" required />
           <span>Я соглашаюсь с пользовательским соглашением и с политикой использования персональных данных</span>
         </label>
 
         <div class="event-popup__actions">
-          <button class="event-popup__submit" type="submit">Отправить</button>
+          <button class="event-popup__submit" type="submit">Подготовить письмо</button>
           <button class="event-popup__close-link" type="button" data-popup-close>Закрыть</button>
         </div>
+        <p class="event-popup__status" role="status" hidden></p>
       </form>
     </div>
   </dialog>
 
-  <script src="scripts/events-carousel.js"></script>
-  <script src="scripts/event-popup.js"></script>
+  <script src="vendor/swiper-bundle.min.js" defer></script>
+  <script src="scripts/events-carousel.js" defer></script>
+  <script src="vendor/leaflet.js" defer></script>
+  <script src="scripts/contacts-map.js" defer></script>
+  <script src="scripts/event-popup.js" defer></script>
 </body>
 
 </html>
